@@ -75,6 +75,7 @@ export default function CarouselSection() {
     let velocity = 0;
     const friction = isMobile ? 0.95 : 0.7;
     const scrollSensitivity = 0.0002;
+    let lastTouchX = 0;
     let lastTouchY = 0;
 
     IMAGE_NAMES.forEach((name, i) => {
@@ -125,13 +126,24 @@ export default function CarouselSection() {
     };
 
     const handleTouchStart = (e: TouchEvent) => {
+      if (!e.touches[0]) return;
       velocity = 0;
+      lastTouchX = e.touches[0].clientX;
       lastTouchY = e.touches[0].clientY;
     };
 
     const handleTouchMove = (e: TouchEvent) => {
+      if (!e.touches[0]) return;
+      const x = e.touches[0].clientX;
       const y = e.touches[0].clientY;
-      velocity += (lastTouchY - y) * scrollSensitivity;
+      const deltaX = lastTouchX - x;
+      const deltaY = lastTouchY - y;
+
+      // Horizontal swipe rotates the cylinder smoothly without blocking vertical page scroll
+      if (Math.abs(deltaX) > Math.abs(deltaY) * 0.7) {
+        velocity += deltaX * 0.002;
+      }
+      lastTouchX = x;
       lastTouchY = y;
     };
 

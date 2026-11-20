@@ -60,6 +60,12 @@
     height: 800vh;
 }
 
+@media (max-width: 768px) {
+    .sticky-grid-section .block.block--main {
+        height: 280vh;
+    }
+}
+
 .sticky-grid-section .block__wrapper {
     position: sticky;
     top: 0;

@@ -97,7 +97,7 @@ export default function SeamHero() {
   return (
     <div ref={containerRef} id="seam-hero" className="seam-container select-none">
       {/* Pinned 3D Flower Valley Hero Viewport */}
-      <div className="seam-hero-pin w-full h-[220vh] relative">
+      <div className="seam-hero-pin w-full h-[150vh] sm:h-[220vh] relative">
         <div className="sticky top-0 w-full h-screen overflow-hidden bg-black">
           <iframe
             src="/valley.html"
