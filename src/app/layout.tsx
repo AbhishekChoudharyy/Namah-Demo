@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Atmospheric Depth Gallery | Codrops",
+  title: "Namah · Bespoke Pilgrimage Experiences",
   description:
-    "A Three.js depth gallery where images shape their own environment — mood-driven GLSL backgrounds, parallax motion, and velocity-reactive effects.",
+    "When the divine calls, make the journey extraordinary. Thoughtfully curated bespoke pilgrimages, sacred temple darshans, and privileged family care across India.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

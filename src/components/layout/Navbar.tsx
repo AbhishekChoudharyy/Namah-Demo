@@ -3,13 +3,12 @@
 import { useEffect, useState } from "react";
 
 const SECTIONS = [
-  { id: "01", name: "Canopy Rewilding", desc: "WebGL 2 Ink Bleed", href: "#seam-hero" },
-  { id: "02", name: "Atmospheric Depth", desc: "3D Spatial Camera", href: "#depth-gallery" },
-  { id: "03", name: "Philosophy", desc: "Focus Pull & Shader Vignette", href: "#destinations" },
-  { id: "04", name: "Destinations Gallery", desc: "CatmullRom 3D Curve", href: "#destinations" },
-  { id: "05", name: "Sticky Grid", desc: "Progressive Scroll Layout", href: "#journey" },
-  { id: "06", name: "3D Curved Carousel", desc: "Interactive Stereo Cylinder", href: "#journey" },
-  { id: "07", name: "Epilogue", desc: "Attributions & System Specs", href: "footer" },
+  { id: "01", name: "Sacred Horizons", desc: "When the divine calls", href: "#seam-hero" },
+  { id: "02", name: "The Path of Devotion", desc: "Devotion, not logistics", href: "#depth-gallery" },
+  { id: "03", name: "Every Step, Considered", desc: "The Namah Promise", href: "#philosophy" },
+  { id: "04", name: "Care, In Every Detail", desc: "A garlanded welcome · Senior travel", href: "#journey" },
+  { id: "05", name: "Seven in the Evening", desc: "Aarti, and nothing else on your mind", href: "#journey" },
+  { id: "06", name: "Concierge & Epilogue", desc: "Speak to a journey concierge", href: "footer" },
 ];
 
 export default function Navbar() {
@@ -30,7 +29,7 @@ export default function Navbar() {
     e.preventDefault();
     setIsOpen(false);
 
-    if (href === "footer") {
+    if (href === "footer" || href === "#footer") {
       const footer = document.querySelector("footer");
       if (footer) {
         footer.scrollIntoView({ behavior: "smooth" });
@@ -49,79 +48,92 @@ export default function Navbar() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const handlePlanClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    setIsOpen(false);
+    const footer = document.querySelector("footer");
+    if (footer) {
+      footer.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <>
-      {/* Global Fixed Floating Bar */}
-      <nav className="fixed top-0 left-0 w-full z-50 pointer-events-none p-5 sm:p-7 flex items-center justify-between select-none">
-        {/* Top-Left: Brand Logo */}
+      {/* Main Sticky Fixed Bar (NO backdrop filter, tactile floating capsules) */}
+      <nav className="fixed top-0 left-0 right-0 z-50 pointer-events-none p-4 sm:p-7 flex items-center justify-between select-none">
+        {/* Left: Official Namah Logo */}
         <a
-          href="#seam-hero"
+          href="#"
           onClick={handleLogoClick}
-          className="pointer-events-auto group flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 hover:bg-white backdrop-blur-md border border-zinc-200/90 shadow-sm transition-all text-zinc-900 cursor-pointer"
-          title="Namah Demo - Return to top"
+          className="pointer-events-auto flex items-center px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-[#151510] border border-white/10 shadow-lg group cursor-pointer transition-transform duration-200 hover:scale-105"
+          title="Namah · Bespoke Divine Experience"
         >
-          <span className="font-sans font-bold tracking-tight text-sm text-zinc-900">
-            NAMAH
-          </span>
-          <span className="w-1 h-1 rounded-full bg-zinc-300 group-hover:bg-zinc-900 transition-colors" />
-          <span className="font-mono text-[10px] text-zinc-400 tracking-wider uppercase font-medium">
-            STUDIO
-          </span>
+          <img
+            src="/img/logo/namah-light.png"
+            alt="Namah · Bespoke Divine Experience"
+            className="h-5 sm:h-7 w-auto object-contain drop-shadow-[0_0_12px_rgba(232,159,76,0.35)]"
+          />
         </a>
 
-        {/* Top-Right: Minimal Tactile Hamburger Button */}
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          className="pointer-events-auto flex items-center gap-3 px-4 sm:px-5 py-2 rounded-full bg-white/85 hover:bg-white backdrop-blur-md border border-zinc-200/90 shadow-sm transition-all text-zinc-900 cursor-pointer group"
-        >
-          <span className="font-mono text-[11px] uppercase tracking-wider font-medium text-zinc-700">
-            {isOpen ? "Close" : "Menu"}
-          </span>
-          <div className="w-4 h-3 flex flex-col justify-between items-end">
+        {/* Right: Plan My Journey CTA + Hamburger Button */}
+        <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
+          {/* Plan My Journey Button */}
+          <button
+            type="button"
+            onClick={handlePlanClick}
+            className="inline-flex items-center justify-center h-9 sm:h-10 px-4 sm:px-6 rounded-full bg-[#f5efe2] text-[#151510] hover:bg-white text-[11px] sm:text-xs font-semibold tracking-[0.05em] uppercase transition-all duration-200 shadow-lg hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+          >
+            Plan My Journey
+          </button>
+
+          {/* Minimal Tactile Hamburger Button */}
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#151510] text-[#f5efe2] hover:bg-black border border-white/10 flex flex-col items-center justify-center gap-1.5 shadow-lg transition-all duration-200 cursor-pointer group hover:scale-105"
+          >
             <span
-              className={`h-[1.5px] bg-zinc-900 transition-all duration-300 ${
-                isOpen ? "w-4 rotate-45 translate-y-[5px]" : "w-4"
+              className={`w-4 h-[1.5px] bg-[#f5efe2] transition-transform duration-300 ${
+                isOpen ? "rotate-45 translate-y-[4.5px]" : ""
               }`}
             />
             <span
-              className={`h-[1.5px] bg-zinc-900 transition-all duration-300 ${
-                isOpen ? "opacity-0" : "w-2.5 group-hover:w-4"
+              className={`w-4 h-[1.5px] bg-[#f5efe2] transition-transform duration-300 ${
+                isOpen ? "-rotate-45 -translate-y-[3px]" : ""
               }`}
             />
-            <span
-              className={`h-[1.5px] bg-zinc-900 transition-all duration-300 ${
-                isOpen ? "w-4 -rotate-45 -translate-y-[5.5px]" : "w-4"
-              }`}
-            />
-          </div>
-        </button>
+          </button>
+        </div>
       </nav>
 
-      {/* Side Menu Drawer & Overlay */}
+      {/* Side Menu Drawer & Overlay (NO backdrop-blur, clean solid layout) */}
       {/* 1. Backdrop */}
       <div
         onClick={() => setIsOpen(false)}
-        className={`fixed inset-0 bg-black/25 backdrop-blur-sm z-50 transition-opacity duration-300 ${
+        className={`fixed inset-0 bg-black/60 z-50 transition-opacity duration-300 ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       />
 
       {/* 2. Slide-Over Panel */}
       <aside
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-white/95 backdrop-blur-2xl border-l border-zinc-200 shadow-2xl z-50 flex flex-col justify-between p-8 sm:p-12 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`fixed top-0 right-0 h-full w-full max-w-md bg-[#FAF8F5] border-l border-[#E8E3D8] shadow-2xl z-50 flex flex-col justify-between p-8 sm:p-12 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between pb-8 border-b border-zinc-100">
+        <div className="flex items-center justify-between pb-8 border-b border-[#E8E3D8]">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 block">
-              [ NAVIGATION INDEX ]
-            </span>
-            <span className="font-sans text-xs text-zinc-600 mt-0.5 block">
-              7 Curated Experiences
+            <div className="mb-1">
+              <img
+                src="/img/logo/namah-dark.png"
+                alt="Namah · Bespoke Divine Experience"
+                className="h-8 w-auto object-contain"
+              />
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C5A059] block mt-1.5">
+              Bespoke Divine Experience
             </span>
           </div>
 
@@ -136,45 +148,44 @@ export default function Navbar() {
         </div>
 
         {/* Section Links */}
-        <div className="py-8 overflow-y-auto">
-          <ul className="space-y-4">
-            {SECTIONS.map((sec) => (
-              <li key={sec.id}>
-                <a
-                  href={sec.href}
-                  onClick={(e) => handleNavClick(e, sec.href)}
-                  className="group flex items-baseline justify-between py-2 text-zinc-800 hover:text-zinc-950 transition-colors"
-                >
-                  <div className="flex items-baseline gap-3.5">
-                    <span className="font-mono text-xs text-zinc-400 group-hover:text-zinc-900 font-medium transition-colors">
-                      {sec.id}
-                    </span>
-                    <div>
-                      <span className="text-base sm:text-lg font-medium tracking-tight block">
-                        {sec.name}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block">
-                        {sec.desc}
-                      </span>
-                    </div>
-                  </div>
+        <div className="py-6 flex-1 flex flex-col justify-center">
+          <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-400 mb-6 block font-medium">
+            INDEX // SACRED JOURNEYS
+          </span>
 
-                  <span className="font-mono text-xs text-zinc-400 opacity-0 group-hover:opacity-100 transform group-hover:translate-x-1 transition-all">
-                    →
+          <nav className="flex flex-col gap-5">
+            {SECTIONS.map((sec) => (
+              <a
+                key={sec.id}
+                href={sec.href}
+                onClick={(e) => handleNavClick(e, sec.href)}
+                className="group flex items-baseline justify-between py-2 border-b border-zinc-100 hover:border-zinc-300 transition-colors"
+              >
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-xs text-[#C5A059] group-hover:text-zinc-900 transition-colors">
+                    {sec.id}
                   </span>
-                </a>
-              </li>
+                  <div>
+                    <span className="font-sans text-xl font-medium text-zinc-800 group-hover:text-zinc-950 transition-colors block leading-snug">
+                      {sec.name}
+                    </span>
+                    <span className="font-mono text-[10px] text-zinc-600 block mt-0.5">
+                      {sec.desc}
+                    </span>
+                  </div>
+                </div>
+                <span className="text-zinc-300 group-hover:text-zinc-900 group-hover:translate-x-1 transition-all text-sm">
+                  →
+                </span>
+              </a>
             ))}
-          </ul>
+          </nav>
         </div>
 
         {/* Drawer Footer */}
-        <div className="pt-6 border-t border-zinc-100 flex items-center justify-between text-xs font-mono text-zinc-400">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="uppercase text-[11px]">System Active</span>
-          </div>
-          <span>NAMAH · 2026</span>
+        <div className="pt-6 border-t border-[#E8E3D8] flex items-center justify-between text-xs text-zinc-500 font-mono">
+          <span>PILGRIMAGE DESIGN</span>
+          <span className="text-[#C5A059]">NAMAH · 2026</span>
         </div>
       </aside>
     </>

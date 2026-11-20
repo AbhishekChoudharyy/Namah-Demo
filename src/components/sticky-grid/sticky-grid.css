@@ -57,7 +57,7 @@
 /* Block main */
 .sticky-grid-section .block.block--main {
     position: relative;
-    height: 550vh;
+    height: 800vh;
 }
 
 .sticky-grid-section .block__wrapper {

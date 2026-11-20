@@ -11,8 +11,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SCALE = 16;
 const CAM_Z = 10;
-const FOCUS_DIST = 6.4;
-const MAX_SCALE = 19; // Boosted focus scale for larger, bolder pinpoint images
+const FOCUS_DIST = 6.2;
+const MAX_SCALE = 16; // Generous scale for bold, prominent display
 const Z_GATE = 15;
 const TOTAL_AMBIENT = 360; // Floating dummy images along path for 3D atmospheric vibe
 
@@ -23,35 +23,39 @@ const PINPOINTS = [
   { id: "04", t: 0.75 },
 ];
 
-// Curated hero images per pinpoint with 40-50% larger dimensions
+const CIRCUITS = [
+  { id: "01", name: "The Char Dham", desc: "Yamunotri · Gangotri · Kedarnath · Badrinath" },
+  { id: "02", name: "The Jyotirlingas", desc: "The twelve sacred abodes of Shiva, woven into a single yatra" },
+  { id: "03", name: "The Shakti Peethas", desc: "Sacred sanctuaries of divine feminine grace across India" },
+  { id: "04", name: "Temples Beyond Time", desc: "Timeless architectural marvels of sacred southern India" },
+];
+
+// Clean 3-panel layout per pinpoint (Left - Center Best Pic - Right) with wide lateral spacing (Zero overlap!)
+// Main center is large (0.70), side images are prominent & slightly smaller (0.56), placed with 3.2 unit separation
 const PINPOINT_IMAGES = [
-  // Pinpoint 1 (t = 0.0)
+  // Pinpoint 1 (t = 0.0) — The Char Dham
   [
-    { tex: 1, dt: -0.005, lat: -1.3, depth: -0.3, size: 0.46 },
-    { tex: 2, dt: 0.0, lat: 0.15, depth: 0.2, size: 0.62 }, // Hero Center (large)
-    { tex: 3, dt: 0.004, lat: 1.5, depth: -0.2, size: 0.44 },
-    { tex: 4, dt: 0.008, lat: -0.7, depth: 0.7, size: 0.42 },
+    { tex: 1, dt: 0.0, lat: -3.2, depth: 0.0, size: 0.56 }, // Left: Badrinath Temple (Large)
+    { tex: 2, dt: 0.0, lat: 0.0, depth: 0.0, size: 0.70 },  // Center: Kedarnath Himalayan Shrine (Best Pic, Largest)
+    { tex: 3, dt: 0.0, lat: 3.2, depth: 0.0, size: 0.56 },  // Right: Gangotri Temple (Large)
   ],
-  // Pinpoint 2 (t = 0.25)
+  // Pinpoint 2 (t = 0.25) — The Jyotirlingas
   [
-    { tex: 5, dt: -0.006, lat: 1.4, depth: 0.3, size: 0.44 },
-    { tex: 6, dt: -0.001, lat: -0.2, depth: -0.2, size: 0.62 }, // Hero Center (large)
-    { tex: 7, dt: 0.003, lat: -1.4, depth: 0.4, size: 0.46 },
-    { tex: 8, dt: 0.007, lat: 0.8, depth: -0.4, size: 0.42 },
+    { tex: 4, dt: 0.0, lat: -3.2, depth: 0.0, size: 0.56 }, // Left: Mahakaleshwar Ujjain (Large)
+    { tex: 5, dt: 0.0, lat: 0.0, depth: 0.0, size: 0.70 },  // Center: Somnath Jyotirlinga (Best Pic, Largest)
+    { tex: 6, dt: 0.0, lat: 3.2, depth: 0.0, size: 0.56 },  // Right: Rameshwaram Corridor (Large)
   ],
-  // Pinpoint 3 (t = 0.50)
+  // Pinpoint 3 (t = 0.50) — The Shakti Peethas
   [
-    { tex: 9, dt: -0.005, lat: -1.2, depth: 0.4, size: 0.46 },
-    { tex: 10, dt: 0.0, lat: 0.1, depth: -0.2, size: 0.64 }, // Hero Center (large)
-    { tex: 11, dt: 0.004, lat: 1.3, depth: 0.2, size: 0.44 },
-    { tex: 12, dt: 0.008, lat: -0.8, depth: -0.5, size: 0.42 },
+    { tex: 7, dt: 0.0, lat: -3.2, depth: 0.0, size: 0.56 }, // Left: Sri Meenakshi Amman (Large)
+    { tex: 8, dt: 0.0, lat: 0.0, depth: 0.0, size: 0.70 },  // Center: Kamakhya Temple (Best Pic, Largest)
+    { tex: 9, dt: 0.0, lat: 3.2, depth: 0.0, size: 0.56 },  // Right: Yamunotri Temple (Large)
   ],
-  // Pinpoint 4 (t = 0.75)
+  // Pinpoint 4 (t = 0.75) — Temples Beyond Time
   [
-    { tex: 13, dt: -0.006, lat: 1.2, depth: -0.3, size: 0.46 },
-    { tex: 14, dt: -0.001, lat: -0.15, depth: 0.3, size: 0.62 }, // Hero Center (large)
-    { tex: 15, dt: 0.003, lat: -1.3, depth: -0.2, size: 0.44 },
-    { tex: 16, dt: 0.007, lat: 0.9, depth: 0.6, size: 0.42 },
+    { tex: 10, dt: 0.0, lat: -3.2, depth: 0.0, size: 0.56 }, // Left: Konark Sun Temple (Large)
+    { tex: 11, dt: 0.0, lat: 0.0, depth: 0.0, size: 0.70 },  // Center: Brihadeeswarar Thanjavur (Best Pic, Largest)
+    { tex: 12, dt: 0.0, lat: 3.2, depth: 0.0, size: 0.56 },  // Right: Hampi Virupaksha (Large)
   ],
 ];
 
@@ -394,15 +398,23 @@ export default function Destinations() {
             className="absolute inset-0 w-full h-full pointer-events-none"
           />
 
-          {/* Minimal Clean Counter (Top Left) */}
-          <div className="absolute top-8 left-8 z-30 flex items-center gap-3">
-            <span className="font-mono text-xs tracking-[0.2em] uppercase text-zinc-400">
-              0{activeIndex + 1}
-            </span>
-            <span className="w-4 h-[1px] bg-zinc-200" />
-            <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-zinc-300">
-              04
-            </span>
+          {/* Circuit Details Banner (Top Left) */}
+          <div className="absolute top-8 left-8 z-30 flex flex-col gap-1 max-w-sm pointer-events-auto">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#E85D26] font-semibold">
+                0{activeIndex + 1}
+              </span>
+              <span className="w-3.5 h-[1px] bg-zinc-300" />
+              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-zinc-400">
+                04 // JOURNEYS WE CURATE
+              </span>
+            </div>
+            <h3 className="text-base sm:text-lg font-medium tracking-tight text-zinc-900 mt-0.5">
+              {CIRCUITS[activeIndex].name}
+            </h3>
+            <p className="text-xs text-zinc-500 font-normal hidden sm:block">
+              {CIRCUITS[activeIndex].desc}
+            </p>
           </div>
 
           {/* Bottom Navigation Controls (Prev / 4 Prominent Badges / Next) */}
@@ -412,11 +424,10 @@ export default function Destinations() {
               type="button"
               onClick={handlePrev}
               disabled={activeIndex === 0}
-              className={`px-3 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
-                activeIndex === 0
-                  ? "text-zinc-300 cursor-not-allowed"
-                  : "text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100 font-medium"
-              }`}
+              className={`px-3 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${activeIndex === 0
+                ? "text-zinc-300 cursor-not-allowed"
+                : "text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100 font-medium"
+                }`}
               title="Previous Pinpoint"
             >
               <span>←</span>
@@ -432,11 +443,10 @@ export default function Destinations() {
                     key={pinpoint.id}
                     type="button"
                     onClick={() => goToPinpoint(idx)}
-                    className={`transition-all duration-300 cursor-pointer rounded-full flex items-center justify-center font-mono text-xs font-semibold ${
-                      isActive
-                        ? "w-9 h-9 sm:w-10 sm:h-10 bg-zinc-900 text-white shadow-md ring-2 ring-zinc-900/20 scale-105"
-                        : "w-8 h-8 sm:w-9 sm:h-9 bg-zinc-100 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200 border border-zinc-200/80"
-                    }`}
+                    className={`transition-all duration-300 cursor-pointer rounded-full flex items-center justify-center font-mono text-xs font-semibold ${isActive
+                      ? "w-9 h-9 sm:w-10 sm:h-10 bg-zinc-900 text-white shadow-md ring-2 ring-zinc-900/20 scale-105"
+                      : "w-8 h-8 sm:w-9 sm:h-9 bg-zinc-100 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200 border border-zinc-200/80"
+                      }`}
                     title={`Go to Pinpoint ${pinpoint.id}`}
                   >
                     {pinpoint.id}
@@ -449,11 +459,10 @@ export default function Destinations() {
             <button
               type="button"
               onClick={handleNext}
-              className={`px-4 sm:px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm font-medium ${
-                activeIndex === PINPOINTS.length - 1
-                  ? "bg-zinc-900 text-white hover:bg-zinc-800 ring-2 ring-zinc-900/20"
-                  : "bg-zinc-900 text-white hover:bg-zinc-800"
-              }`}
+              className={`px-4 sm:px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm font-medium ${activeIndex === PINPOINTS.length - 1
+                ? "bg-zinc-900 text-white hover:bg-zinc-800 ring-2 ring-zinc-900/20"
+                : "bg-zinc-900 text-white hover:bg-zinc-800"
+                }`}
               title={
                 activeIndex === PINPOINTS.length - 1
                   ? "Continue to Next Section"

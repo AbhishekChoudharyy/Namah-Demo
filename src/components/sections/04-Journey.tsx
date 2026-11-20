@@ -166,7 +166,9 @@ export default function Journey() {
             pointerEvents: "auto",
           },
           "<"
-        );
+        )
+        // Fixed Viewport Hold for Section 6 (3D Carousel): stays locked and interactive until end of scroll
+        .to({}, { duration: 2.5 });
     }, section);
 
     return () => {
@@ -185,7 +187,7 @@ export default function Journey() {
             alt="Intro Media"
           />
           <figcaption className="media__caption">
-            Scroll-driven layout experiment
+            Moments from a Namah journey, from the first welcome to the last goodbye.
           </figcaption>
         </figure>
       </div>
@@ -194,17 +196,15 @@ export default function Journey() {
       <div className="block block--main">
         <div className="block__wrapper relative">
           <div className="content">
-            <h2 className="content__title">Sticky Grid Scroll</h2>
+            <h2 className="content__title">Care, in every detail.</h2>
             <p className="content__description">
-              A structured scroll-driven image grid where movement unfolds progressively within a sticky layout.
+              A garlanded welcome · Greeted by name · Your chauffeur, waiting · Dedicated concierge and assisted travel for seniors, ensuring comfort, accessibility and dignity.
             </p>
             <a
               className="content__button"
-              href="https://tympanus.net/codrops/?p=106424"
-              target="_blank"
-              rel="noreferrer"
+              href="#seam-hero"
             >
-              Read the tutorial
+              Plan your journey
             </a>
           </div>
 

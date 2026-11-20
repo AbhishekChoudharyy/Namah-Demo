@@ -3,8 +3,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Strip from "@/components/seam/gl/Strip";
-import { inkFragment } from "@/components/seam/gl/glsl";
 import "@/components/seam/seam.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,112 +11,60 @@ const CANOPY_PROJECTS = [
   {
     id: 1,
     img: "/img/seam/canopy-1.jpg",
-    title: "Birch Hollow",
-    year: "2012",
-    alt: "Young birch and pine regrowing on a misty hillside that was once bare moorland",
+    title: "Kedarnath Dham",
+    year: "Himalayas",
+    alt: "Sacred Jyotirlinga shrine resting serenely among Himalayan peaks",
   },
   {
     id: 2,
     img: "/img/seam/canopy-2.jpg",
-    title: "Upper Loch",
-    year: "2014",
-    alt: "Pine saplings in tree guards across a heather hillside above a grey loch",
+    title: "Kashi Vishwanath",
+    year: "Varanasi",
+    alt: "The eternal holy city of light on the sacred banks of the Ganges",
   },
   {
     id: 3,
     img: "/img/seam/canopy-3.jpg",
-    title: "Rowan Ridge",
-    year: "2016",
-    alt: "A rowan with red berries among young pines on a misty ridge",
+    title: "Rameshwaram",
+    year: "Tamil Nadu",
+    alt: "Sacred island temple corridors and timeless spiritual waters",
   },
   {
     id: 4,
     img: "/img/seam/canopy-4.jpg",
-    title: "Red Pine Glen",
-    year: "2018",
-    alt: "A young native pinewood with heather and blaeberry beneath the trees",
+    title: "Badrinath Temple",
+    year: "Alaknanda",
+    alt: "The sacred abode in the valley of faith against snow-clad peaks",
   },
   {
     id: 5,
     img: "/img/seam/canopy-5.jpg",
-    title: "Seed Store",
-    year: "2021",
-    alt: "Rows of pine and birch seedlings in trays under a polytunnel",
+    title: "Mahakaleshwar",
+    year: "Ujjain",
+    alt: "Timeless sacred sanctum of Bhasma Aarti on the banks of Shipra",
   },
   {
     id: 6,
     img: "/img/seam/canopy-6.jpg",
-    title: "Moss Burn",
-    year: "2024",
-    alt: "A stream winding through a newly planted valley, bare hills behind",
+    title: "Tirupati Balaji",
+    year: "Tirumala",
+    alt: "Sacred seven hills abode of grace, devotion and spiritual bliss",
   },
 ];
 
 export default function SeamHero() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const heroRef = useRef<HTMLElement | null>(null);
-  const imgRef = useRef<HTMLImageElement | null>(null);
-  const seamRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const nextRef = useRef<HTMLElement | null>(null);
   const projectsRef = useRef<HTMLUListElement | null>(null);
 
   useEffect(() => {
-    const hero = heroRef.current;
-    const img = imgRef.current;
-    const seam = seamRef.current;
-    const canvas = canvasRef.current;
-    const next = nextRef.current;
     const projects = projectsRef.current;
 
-    if (!hero || !img || !seam || !canvas || !next) return;
-
-    let strip: Strip | null = null;
-
-    try {
-      strip = new Strip({
-        canvas,
-        img,
-        heroEl: hero,
-        seamEl: seam,
-        above: () => {
-          const texts = [
-            ...hero.querySelectorAll(".seam-hero__content > *"),
-          ] as HTMLElement[];
-          const last = Math.max(
-            ...texts.map((t) => t.offsetTop + t.offsetHeight),
-            0
-          );
-          return Math.max(0, hero.offsetHeight - last - 32);
-        },
-        below: () => {
-          const intro = next.querySelector(".seam-next__intro") as HTMLElement;
-          return Math.max(0, (intro?.offsetTop || 350) - 32);
-        },
-        fragment: inkFragment,
-        bleed: true,
-      });
-    } catch (err) {
-      console.warn("Seam transition Strip failed to initialize:", err);
-    }
-
-    // Scroll fade for hero scroll indicator
-    const scrollFadeAnim = gsap.to(".seam-hero__scroll", {
-      autoAlpha: 0,
-      ease: "none",
-      scrollTrigger: {
-        trigger: hero,
-        start: "top top",
-        end: "+=35",
-        scrub: true,
-      },
-    });
-
-    // Marquee effect on the projects row
+    // Marquee horizontal scroll animation on the projects row
     let marqueeTrigger: ScrollTrigger | null = null;
     if (projects) {
       const setX = gsap.quickSetter(projects, "x", "px");
-      const DRIFT = 0.33;
+      const DRIFT = 0.35;
 
       marqueeTrigger = ScrollTrigger.create({
         trigger: projects,
@@ -143,135 +89,70 @@ export default function SeamHero() {
       });
     }
 
-    // Render loop synced with scroll position & velocity
-    let lastY = window.scrollY;
-    let lastTime = performance.now() / 1000;
-    let velocity = 0;
-
-    const onTick = () => {
-      if (!strip || !hero || !seam) return;
-
-      const y = window.scrollY;
-      const time = performance.now() / 1000;
-      const dt = Math.max(time - lastTime, 1 / 120);
-      const speed = (y - lastY) / dt;
-      lastY = y;
-      lastTime = time;
-
-      velocity += (speed - velocity) * 0.3;
-      if (Math.abs(velocity) < 2) velocity = 0;
-
-      const heroH = hero.offsetHeight || window.innerHeight;
-      const travel = y + window.innerHeight - heroH;
-      const progress = gsap.utils.clamp(0, 1, travel / window.innerHeight);
-
-      const seamRect = seam.getBoundingClientRect();
-      const inView = seamRect.top < window.innerHeight && seamRect.bottom > 0;
-
-      if (inView) {
-        strip.render(travel, progress, velocity);
-      }
-    };
-
-    gsap.ticker.add(onTick);
-
-    const handleResize = () => {
-      if (strip) {
-        strip.resize();
-        strip.render(0, 0, 0);
-      }
-    };
-    window.addEventListener("resize", handleResize);
-
     return () => {
-      gsap.ticker.remove(onTick);
-      window.removeEventListener("resize", handleResize);
-      scrollFadeAnim.kill();
       marqueeTrigger?.kill();
-      strip?.dispose();
     };
   }, []);
 
   return (
     <div ref={containerRef} id="seam-hero" className="seam-container select-none">
-      {/* Hero Section */}
-      <section ref={heroRef} className="seam-hero">
-        <img
-          ref={imgRef}
-          className="seam-hero__img"
-          src="/img/seam/hero-ink.jpg"
-          width="1376"
-          height="768"
-          alt="A misty mountain ridge, dark pines fading up into pale fog"
-        />
-        <div className="seam-hero__content">
-          <h2 className="seam-hero__title">Canopy</h2>
-          <p className="seam-hero__note">
-            Native forest
-            <br />
-            Since 2011
-          </p>
+      {/* Pinned 3D Flower Valley Hero Viewport */}
+      <div className="seam-hero-pin w-full h-[220vh] relative">
+        <div className="sticky top-0 w-full h-screen overflow-hidden bg-black">
+          <iframe
+            src="/valley.html"
+            title="Namah — Sacred Night Flower Valley"
+            className="w-full h-full border-0 absolute inset-0 z-10"
+            allow="autoplay"
+          />
         </div>
-        <p className="seam-hero__scroll" aria-hidden="true">
-          Scroll
-        </p>
-      </section>
-
-      {/* The Seam Box (WebGL 2 Ink Transition) */}
-      <div ref={seamRef} className="seam" aria-hidden="true">
-        <canvas ref={canvasRef} />
       </div>
 
-      {/* The Next Section (White Page under the Hero) */}
-      <section ref={nextRef} className="seam-next">
+      {/* The Next Section (Editorial Paragraph + Horizontal Marquee Image Slider) */}
+      <section ref={nextRef} className="seam-next relative z-20 bg-[#FAF8F5]">
         <div className="seam-next__intro">
-          <p className="seam-next__label">(01) Rewilding</p>
-          <p className="seam-next__text">
-            We bring native forest back to hills cleared long ago: seed gathered
-            nearby, planted by volunteers, then left to grow wild.
+          <p className="seam-next__label font-mono text-xs uppercase tracking-widest text-[#C5A059] font-semibold">
+            (01) Sacred Horizons
+          </p>
+          <p className="seam-next__text font-serif text-2xl sm:text-3xl lg:text-4xl text-zinc-900 leading-snug">
+            When the divine calls, make the journey extraordinary. Some journeys are more than just travel: they are about faith, fulfillment and finding your way closer to the divine.
           </p>
         </div>
 
-        {/* Marquee with repeated photographs */}
+        {/* Marquee Image Slider with repeated pilgrimage photography */}
         <ul ref={projectsRef} className="seam-projects">
           {CANOPY_PROJECTS.concat(CANOPY_PROJECTS).map((item, idx) => (
-            <li key={`${item.id}-${idx}`}>
-              <img
-                src={item.img}
-                width="896"
-                height="1200"
-                alt={idx < CANOPY_PROJECTS.length ? item.alt : ""}
-                aria-hidden={idx >= CANOPY_PROJECTS.length}
-              />
-              <p>
-                {item.title} <span>{item.year}</span>
+            <li key={`${item.id}-${idx}`} className="group cursor-pointer">
+              <div className="overflow-hidden rounded-xl bg-zinc-200 shadow-sm border border-black/5">
+                <img
+                  src={item.img}
+                  width="896"
+                  height="1200"
+                  alt={idx < CANOPY_PROJECTS.length ? item.alt : ""}
+                  aria-hidden={idx >= CANOPY_PROJECTS.length}
+                  className="transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+              <p className="text-zinc-800 font-medium tracking-normal mt-2.5">
+                {item.title} <span className="text-zinc-500 font-normal ml-1">({item.year})</span>
               </p>
             </li>
           ))}
         </ul>
 
         <footer className="seam-next__foot">
-          <a href="mailto:hello@canopy.example">hello@canopy.example</a>
-          <p className="seam-next__credits">
-            Inspired by{" "}
-            <a
-              href="https://mosaic.flabbergast.agency/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Mosaic
-            </a>{" "}
-            and Jesper Landberg’s{" "}
-            <a
-              href="https://tympanus.net/Demos/PaperDrops/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              demo
-            </a>{" "}
-            on Codrops
+          <a
+            href="mailto:concierge@namah.travel"
+            className="text-zinc-600 hover:text-zinc-900 transition-colors lowercase"
+          >
+            concierge@namah.travel
+          </a>
+          <p className="seam-next__credits text-zinc-600 normal-case">
+            Bespoke Divine Experience · India
           </p>
-          <span>(02) Planting</span>
+          <span className="font-mono text-xs uppercase tracking-wider text-amber-800">
+            (02) Devotion
+          </span>
         </footer>
       </section>
     </div>

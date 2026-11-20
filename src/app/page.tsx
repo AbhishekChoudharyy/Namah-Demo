@@ -1,7 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import SeamHero from "@/components/sections/00-SeamHero";
 import Hero from "@/components/sections/01-Hero";
-import Destinations from "@/components/sections/03-Destinations";
+import Philosophy from "@/components/sections/02-Philosophy";
 import Journey from "@/components/sections/04-Journey";
 import Footer from "@/components/layout/Footer";
 
@@ -11,7 +11,7 @@ export default function Home() {
       <Navbar />
       <SeamHero />
       <Hero />
-      <Destinations />
+      <Philosophy />
       <Journey />
       <Footer />
     </main>

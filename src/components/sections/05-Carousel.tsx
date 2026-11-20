@@ -217,19 +217,14 @@ export default function CarouselSection() {
   return (
     <section ref={containerRef} className="carousel-section" id="carousel">
       <div className="overlay">
-        <h2 className="title">3D Carousel</h2>
-        <p className="description">bent planes, chromatic aberration</p>
-        <a
-          className="link"
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://github.com/thibautlfr/3d-carousel"
-        >
-          @thibautlfr
-        </a>
+        <h2 className="title">Seven in the evening.</h2>
+        <p className="description">Aarti, and nothing else on your mind.</p>
+        <span className="link text-amber-700/80 font-normal">
+          Namah: A gesture of respect, humility and devotion
+        </span>
       </div>
 
-      <p className="cta">scroll and hover to interact</p>
+      <p className="cta">Drag or scroll to explore sacred moments</p>
 
       <canvas ref={canvasRef} className="webgl"></canvas>
     </section>

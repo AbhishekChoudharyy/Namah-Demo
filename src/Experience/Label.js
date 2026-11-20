@@ -57,30 +57,8 @@ class Label {
   }
 
   init() {
-    if (this.overlayElement) return
-
-    const {
-      element,
-      leftIndexElement,
-      wordElement,
-      chipElement,
-      cmykValueElement,
-      rgbValueElement,
-      hexValueElement,
-      pmsValueElement,
-    } = this.createElement()
-
-    this.overlayElement = element
-    this.leftIndexElement = leftIndexElement
-    this.wordElement = wordElement
-    this.chipElement = chipElement
-    this.cmykValueElement = cmykValueElement
-    this.rgbValueElement = rgbValueElement
-    this.hexValueElement = hexValueElement
-    this.pmsValueElement = pmsValueElement
-    this.overlayElement.style.opacity = '0'
-
-    document.body.append(this.overlayElement)
+    // Disabled sticky overlay labels per user request
+    return
   }
 
   normalizeHexColor(rawColor) {
@@ -179,22 +157,13 @@ class Label {
     this.activePlaneIndex = planeIndex
   }
 
-  resize() {}
+  resize() { }
 
   update(camera = null) {
-    if (!camera || !this.overlayElement) return
-
-    const targetPlaneIndex = this.getTargetPlaneIndex(camera.position.z)
-    if (targetPlaneIndex < 0) {
-      this.overlayElement.style.opacity = '0'
-      return
-    }
-
-    this.applyPlaneContent(targetPlaneIndex)
-    this.overlayElement.style.opacity = '1'
+    return
   }
 
-  render() {}
+  render() { }
 
   dispose() {
     this.overlayElement?.remove()

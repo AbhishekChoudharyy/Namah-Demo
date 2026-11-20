@@ -79,12 +79,10 @@
 }
 
 .plane-label-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  pointer-events: none;
-  transition: opacity 260ms ease;
-  color: rgba(244, 244, 244, 0.92);
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .plane-label-overlay__left {

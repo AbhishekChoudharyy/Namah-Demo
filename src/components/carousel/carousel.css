@@ -83,3 +83,29 @@
 		opacity: 0.2;
 	}
 }
+
+@media (max-width: 768px) {
+	.carousel-section .overlay {
+		top: 76px;
+		padding: 1.25rem 1rem;
+	}
+
+	.carousel-section .title {
+		font-size: 1.15rem;
+	}
+
+	.carousel-section .description {
+		font-size: 0.8rem;
+	}
+
+	.carousel-section .link {
+		font-size: 0.75rem;
+	}
+
+	.carousel-section .cta {
+		bottom: 1.25rem;
+		font-size: 0.75rem;
+		width: 90%;
+		text-align: center;
+	}
+}

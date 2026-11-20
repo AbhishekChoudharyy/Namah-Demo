@@ -34,35 +34,32 @@ export default function Philosophy() {
         aria-labelledby="v16-title"
       >
         <header className="variation__head">
-          <span className="variation__num">16</span>
+          <span className="variation__num">03</span>
           <h2 className="variation__title" id="v16-title">
-            Focus Pull
+            Every step, considered.
           </h2>
         </header>
 
         <div className="block">
-          <p className="label">06:30, signing off</p>
+          <p className="label">Bespoke Pilgrimage · The Namah Promise</p>
           <p className="statement">
-            That was the last call. From the studio window the host can see{" "}
+            You bring the devotion. We take care of everything around it. From{" "}
             <a className="term" href="#v16-lamps" aria-describedby="v16-lamps">
-              the street lamps
+              bespoke darshan arrangements
             </a>{" "}
-            still burning along the avenue, though the sky no longer needs them.
-            Down at the harbour,{" "}
+            and seamless transfers to{" "}
             <a
               className="term"
               href="#v16-cranes"
               aria-describedby="v16-cranes"
             >
-              the cranes
+              handpicked luxury stays
             </a>{" "}
-            have kept their lights on all night, and{" "}
+            and dedicated on-ground assistance, we ensure every sacred step is held with{" "}
             <a className="term" href="#v16-tram" aria-describedby="v16-tram">
-              the first tram
-            </a>{" "}
-            is crossing the bridge with every window lit and nobody aboard yet.
-            To everyone who called, and everyone who only listened: thank you for
-            staying up. Small Hours is back at midnight.
+              reverence, comfort and peace
+            </a>.
+            Because the path to the divine should be filled with devotion, not logistics.
           </p>
 
           <div className="cards">
@@ -73,8 +70,7 @@ export default function Philosophy() {
               data-picture="/img/focus/street-lamps.webp"
             >
               <span className="card__text">
-                An empty avenue before dawn, two rows of orange street lamps
-                running to a pale sky
+                Private darshan and ritual coordination with quiet reverence and zero rush
               </span>
             </div>
             <div
@@ -84,8 +80,7 @@ export default function Philosophy() {
               data-picture="/img/focus/cranes.webp"
             >
               <span className="card__text">
-                Harbour cranes at first light, their lamps mirrored in still
-                water
+                Handpicked sacred accommodation with pure vegetarian dining and refined comfort
               </span>
             </div>
             <div
@@ -95,7 +90,7 @@ export default function Philosophy() {
               data-picture="/img/focus/tram.webp"
             >
               <span className="card__text">
-                A lit tram crossing an iron bridge over a river at dawn
+                Dedicated journey concierge and assisted travel for seniors with absolute dignity
               </span>
             </div>
           </div>
