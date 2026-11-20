@@ -57,12 +57,12 @@
 /* Block main */
 .sticky-grid-section .block.block--main {
     position: relative;
-    height: 800vh;
+    height: 480vh;
 }
 
 @media (max-width: 768px) {
     .sticky-grid-section .block.block--main {
-        height: 320vh;
+        height: 200vh;
     }
 }
 

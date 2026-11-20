@@ -168,7 +168,7 @@ export default function Journey() {
           "<"
         )
         // Fixed Viewport Hold for Section 6 (3D Carousel): stays locked and interactive until end of scroll
-        .to({}, { duration: typeof window !== "undefined" && window.innerWidth <= 768 ? 1.6 : 2.5 });
+        .to({}, { duration: typeof window !== "undefined" && window.innerWidth <= 768 ? 0.9 : 1.5 });
     }, section);
 
     return () => {
@@ -183,8 +183,8 @@ export default function Journey() {
         <figure className="media">
           <img
             className="media__image"
-            src="/img/sticky/8.webp"
-            alt="Intro Media"
+            src="/hero.jpg"
+            alt="Moments from a Namah journey"
           />
           <figcaption className="media__caption">
             Moments from a Namah journey, from the first welcome to the last goodbye.

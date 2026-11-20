@@ -13,11 +13,6 @@ const IMAGE_NAMES = [
   "marnie010",
   "marnie011",
   "marnie012",
-  "marnie013",
-  "marnie014",
-  "marnie015",
-  "marnie016",
-  "marnie017",
 ] as const;
 
 export default function CarouselSection() {
