@@ -48,7 +48,7 @@ export default function CarouselSection() {
     // Camera
     const isMobile = width <= 768;
     const isTablet = width <= 1024;
-    const getCameraZ = () => (isMobile ? 4 : isTablet ? 2 : 1);
+    const getCameraZ = () => (isMobile ? 3.6 : isTablet ? 2 : 1);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.set(0, 0, getCameraZ());
@@ -61,28 +61,30 @@ export default function CarouselSection() {
 
     // Group
     const group = new THREE.Group();
-    group.position.z = 3;
+    group.position.z = isMobile ? 0 : 3;
+    group.position.y = isMobile ? -0.22 : 0;
     scene.add(group);
 
     // Textures & Images
     const textureLoader = new THREE.TextureLoader();
-    const radius = 4.5;
+    const radius = isMobile ? 2.3 : 4.5;
     const count = IMAGE_NAMES.length;
     const meshes: THREE.Mesh[] = [];
     const loadedTextures: THREE.Texture[] = [];
 
     const mouse = new THREE.Vector2(0.5, 0.5);
     let velocity = 0;
-    const friction = isMobile ? 0.95 : 0.7;
+    const friction = isMobile ? 0.92 : 0.7;
     const scrollSensitivity = 0.0002;
     let lastTouchX = 0;
     let lastTouchY = 0;
+    let lastWindowScrollY = typeof window !== "undefined" ? window.scrollY : 0;
 
     IMAGE_NAMES.forEach((name, i) => {
       const texture = textureLoader.load(`/textures/${name}.jpg`, (tex) => {
         const img = tex.image as HTMLImageElement;
         const aspect = img && img.width && img.height ? img.width / img.height : 1.777;
-        const planeHeight = 1;
+        const planeHeight = isMobile ? 0.8 : 1.0;
         const geometry = new THREE.PlaneGeometry(planeHeight * aspect, planeHeight, 32, 32);
 
         const material = new THREE.ShaderMaterial({
@@ -125,9 +127,15 @@ export default function CarouselSection() {
       velocity += e.deltaY * scrollSensitivity;
     };
 
+    const handleWindowScroll = () => {
+      const currentScrollY = window.scrollY;
+      const deltaScroll = currentScrollY - lastWindowScrollY;
+      lastWindowScrollY = currentScrollY;
+      velocity += deltaScroll * 0.0022;
+    };
+
     const handleTouchStart = (e: TouchEvent) => {
       if (!e.touches[0]) return;
-      velocity = 0;
       lastTouchX = e.touches[0].clientX;
       lastTouchY = e.touches[0].clientY;
     };
@@ -139,9 +147,12 @@ export default function CarouselSection() {
       const deltaX = lastTouchX - x;
       const deltaY = lastTouchY - y;
 
-      // Horizontal swipe rotates the cylinder smoothly without blocking vertical page scroll
-      if (Math.abs(deltaX) > Math.abs(deltaY) * 0.7) {
-        velocity += deltaX * 0.002;
+      // Horizontal swipe rotates cylinder directly
+      if (Math.abs(deltaX) > Math.abs(deltaY) * 0.5) {
+        velocity += deltaX * 0.003;
+      } else {
+        // Vertical thumb scroll also drives the cylinder smoothly
+        velocity += deltaY * 0.0022;
       }
       lastTouchX = x;
       lastTouchY = y;
@@ -156,6 +167,7 @@ export default function CarouselSection() {
     };
 
     container.addEventListener("wheel", handleWheel, { passive: true });
+    window.addEventListener("scroll", handleWindowScroll, { passive: true });
     container.addEventListener("touchstart", handleTouchStart, { passive: true });
     container.addEventListener("touchmove", handleTouchMove, { passive: true });
     container.addEventListener("mousemove", handleMouseMove, { passive: true });
@@ -165,18 +177,29 @@ export default function CarouselSection() {
       if (!container) return;
       width = container.clientWidth || window.innerWidth;
       height = container.clientHeight || window.innerHeight;
+      const isMob = width <= 768;
+      const isTab = width <= 1024;
+      const r = isMob ? 2.3 : 4.5;
+
+      group.position.z = isMob ? 0 : 3;
+      group.position.y = isMob ? -0.22 : 0;
 
       camera.aspect = width / height;
-      camera.position.set(0, 0, getCameraZ());
+      camera.position.set(0, 0, isMob ? 3.6 : isTab ? 2 : 1);
       camera.updateProjectionMatrix();
 
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-      for (const mesh of meshes) {
+      meshes.forEach((mesh, i) => {
+        const angle = (i / count) * Math.PI * 2;
+        mesh.position.x = Math.sin(angle) * r;
+        mesh.position.z = Math.cos(angle) * r;
+        mesh.lookAt(0, 0, 0);
+
         const mat = mesh.material as THREE.ShaderMaterial;
         mat.uniforms.uResolution.value.set(width * pixelRatio, height * pixelRatio);
-      }
+      });
     };
 
     window.addEventListener("resize", handleResize);
@@ -211,6 +234,7 @@ export default function CarouselSection() {
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleWindowScroll);
       container.removeEventListener("wheel", handleWheel);
       container.removeEventListener("touchstart", handleTouchStart);
       container.removeEventListener("touchmove", handleTouchMove);

@@ -62,7 +62,7 @@
 
 @media (max-width: 768px) {
     .sticky-grid-section .block.block--main {
-        height: 280vh;
+        height: 320vh;
     }
 }
 

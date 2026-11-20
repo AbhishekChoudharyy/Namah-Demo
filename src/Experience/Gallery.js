@@ -13,7 +13,7 @@ class Gallery {
     this.useTextures = true
     this.planeGap = 5
     this.desktopPlaneScale = 1
-    this.mobilePlaneScale = 0.65
+    this.mobilePlaneScale = 0.42
     this.mobileXSpreadFactor = 0.25
     this.mobileBreakpoint = 768
     this.planeConfig = galleryPlaneData
