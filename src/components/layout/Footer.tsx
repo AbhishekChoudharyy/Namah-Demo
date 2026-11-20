@@ -59,10 +59,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative w-full z-40 bg-[#FAF8F5] text-zinc-900 border-t border-[#E8E3D8] select-none">
+    <footer className="relative w-full z-40 bg-[#F8F3E6] text-[#191626] border-t border-[#E7DBC0] select-none">
       <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16 pt-20 pb-12">
         {/* Top Header Tag & Statement */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-14 border-b border-[#E8E3D8]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-14 border-b border-[#E7DBC0]">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#C5A059] block mb-3 font-medium">
               [ 06 // EPILOGUE ]
@@ -190,7 +190,7 @@ export default function Footer() {
         </div>
 
         {/* Large Aesthetic Brand Display */}
-        <div className="pt-8 sm:pt-10 pb-10 sm:pb-14 border-t border-[#E8E3D8] flex items-center justify-between overflow-hidden">
+        <div className="pt-8 sm:pt-10 pb-10 sm:pb-14 border-t border-[#E7DBC0] flex items-center justify-between overflow-hidden">
           <div className="flex items-center gap-3">
             <img
               src="/img/logo/namah-dark.png"
@@ -202,7 +202,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="group flex flex-col items-center justify-center w-16 h-16 sm:w-24 sm:h-24 rounded-full border border-[#E8E3D8] hover:border-zinc-900 bg-white hover:bg-zinc-900 text-zinc-600 hover:text-white transition-all duration-300 shadow-sm cursor-pointer shrink-0 ml-3"
+            className="group flex flex-col items-center justify-center w-16 h-16 sm:w-24 sm:h-24 rounded-full border border-[#E7DBC0] hover:border-zinc-900 bg-white hover:bg-zinc-900 text-zinc-600 hover:text-white transition-all duration-300 shadow-sm cursor-pointer shrink-0 ml-3"
             title="Scroll to top of page"
           >
             <span className="text-lg sm:text-xl transform group-hover:-translate-y-1 transition-transform duration-300">
@@ -215,7 +215,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Meta */}
-        <div className="pt-8 border-t border-[#E8E3D8] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+        <div className="pt-8 border-t border-[#E7DBC0] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
           <p>© 2026 NAMAH · BESPOKE PILGRIMAGE EXPERIENCES. ALL RIGHTS RESERVED.</p>
           <div className="flex items-center gap-6">
             <span>YOUR YATRA. OUR CARE.</span>

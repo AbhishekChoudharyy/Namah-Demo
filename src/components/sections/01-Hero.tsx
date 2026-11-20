@@ -51,10 +51,10 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="depth-gallery"
-      className="relative w-full h-[380vh] bg-white z-10"
+      className="relative w-full h-[380vh] bg-[#F8F3E6] z-10"
     >
       {/* Sticky Full-Viewport Container: stays pinned while camera travels through all flowers */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden bg-white select-none">
+      <div className="sticky top-0 w-full h-screen overflow-hidden bg-[#F8F3E6] select-none">
         <div className="content absolute inset-0 w-full h-full pointer-events-none">
           <canvas ref={canvasRef} className="webgl"></canvas>
         </div>

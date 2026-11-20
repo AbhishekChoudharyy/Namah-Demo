@@ -35,7 +35,7 @@ export default function CarouselSection() {
 
     // Scene
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xffffff);
+    scene.background = new THREE.Color('#F0E7D2');
 
     // Lights
     const ambientLight = new THREE.AmbientLight("#ffffff", 0.5);

@@ -109,7 +109,7 @@ export default function SeamHero() {
       </div>
 
       {/* The Next Section (Editorial Paragraph + Horizontal Marquee Image Slider) */}
-      <section ref={nextRef} className="seam-next relative z-20 bg-[#FAF8F5]">
+      <section ref={nextRef} className="seam-next relative z-20 bg-[#F8F3E6]">
         <div className="seam-next__intro">
           <p className="seam-next__label font-mono text-xs uppercase tracking-widest text-[#C5A059] font-semibold">
             (01) Sacred Horizons

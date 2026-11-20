@@ -118,12 +118,12 @@ export default function Navbar() {
 
       {/* 2. Slide-Over Panel */}
       <aside
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-[#FAF8F5] border-l border-[#E8E3D8] shadow-2xl z-50 flex flex-col justify-between p-8 sm:p-12 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`fixed top-0 right-0 h-full w-full max-w-md bg-[#F8F3E6] border-l border-[#E7DBC0] shadow-2xl z-50 flex flex-col justify-between p-8 sm:p-12 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between pb-8 border-b border-[#E8E3D8]">
+        <div className="flex items-center justify-between pb-8 border-b border-[#E7DBC0]">
           <div>
             <div className="mb-1">
               <img
@@ -183,7 +183,7 @@ export default function Navbar() {
         </div>
 
         {/* Drawer Footer */}
-        <div className="pt-6 border-t border-[#E8E3D8] flex items-center justify-between text-xs text-zinc-500 font-mono">
+        <div className="pt-6 border-t border-[#E7DBC0] flex items-center justify-between text-xs text-zinc-500 font-mono">
           <span>PILGRIMAGE DESIGN</span>
           <span className="text-[#C5A059]">NAMAH · 2026</span>
         </div>

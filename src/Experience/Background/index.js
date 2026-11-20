@@ -12,7 +12,7 @@ class Background {
     this.material = null
     this.mesh = null
 
-    this.backgroundColor = new THREE.Color('#FBE8CD')
+    this.backgroundColor = new THREE.Color('#F8F3E6')
     this.blob1Color = new THREE.Color('#FFD56D')
     this.blob2Color = new THREE.Color('#5D816A')
     this.nextBackgroundColor = new THREE.Color()

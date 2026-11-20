@@ -1,9 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
 
 .seam-container {
-  --dark: #111;
-  --paper: #fff;
-  --ink: #111;
+  --dark: #191626;
+  --paper: #F8F3E6;
+  --ink: #191626;
   --font-seam: 'Plus Jakarta Sans', system-ui, sans-serif;
   --gutter: 24px;
   --hero: 100vh;
