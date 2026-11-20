@@ -13,6 +13,7 @@ const SECTIONS = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -21,8 +22,19 @@ export default function Navbar() {
       }
     };
 
+    const handleScroll = () => {
+      // Toggle logo contrast when scrolled past the dark night valley hero
+      setIsScrolled(window.scrollY > (window.innerHeight * 0.85));
+    };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -61,17 +73,17 @@ export default function Navbar() {
     <>
       {/* Main Sticky Fixed Bar (NO backdrop filter, tactile floating capsules) */}
       <nav className="fixed top-0 left-0 right-0 z-50 pointer-events-none p-4 sm:p-7 flex items-center justify-between select-none">
-        {/* Left: Official Namah Logo */}
+        {/* Left: Official Namah Logo (Pure transparent, no black capsule) */}
         <a
           href="#"
           onClick={handleLogoClick}
-          className="pointer-events-auto flex items-center px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-[#151510] border border-white/10 shadow-lg group cursor-pointer transition-transform duration-200 hover:scale-105"
+          className="pointer-events-auto flex items-center p-0 bg-transparent border-0 shadow-none cursor-pointer transition-transform duration-200 hover:scale-105"
           title="Namah · Bespoke Divine Experience"
         >
           <img
-            src="/img/logo/namah-light.png"
+            src={isScrolled ? "/img/logo/namah-dark.png" : "/img/logo/namah-light.png"}
             alt="Namah · Bespoke Divine Experience"
-            className="h-5 sm:h-7 w-auto object-contain drop-shadow-[0_0_12px_rgba(232,159,76,0.35)]"
+            className="h-6 sm:h-8 w-auto object-contain transition-all duration-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]"
           />
         </a>
 

@@ -59,14 +59,11 @@ export default function Footer() {
             className="brand__logo"
             aria-label="Namah home"
           >
-            <span className="brand__mark">
-              <img
-                src="/img/logo/namah-light.png"
-                alt="Namah"
-                className="brand__mark-img"
-              />
-            </span>
-            <span>Namah</span>
+            <img
+              src="/img/logo/namah-dark.png"
+              alt="Namah · Bespoke Divine Experience"
+              className="brand__logo-img"
+            />
           </a>
 
           <h2 className="brand__title">Your yatra. Our care.</h2>

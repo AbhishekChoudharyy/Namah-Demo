@@ -134,33 +134,18 @@
 .meadow-footer .brand__logo {
   display: inline-flex;
   align-items: center;
-  gap: calc(10 * var(--u));
-  font-size: calc(17 * var(--u));
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--ink);
   text-decoration: none;
   width: fit-content;
+  background: transparent;
+  padding: 0;
+  border: none;
 }
 
-.meadow-footer .brand__mark {
-  width: calc(30 * var(--u));
-  height: calc(30 * var(--u));
-  border-radius: calc(8 * var(--u));
-  background: linear-gradient(to bottom, #2b2b2b, #0a0a0a 55%);
-  box-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.meadow-footer .brand__mark-img {
-  width: 78%;
-  height: auto;
+.meadow-footer .brand__logo-img {
+  height: calc(34 * var(--u));
+  width: auto;
   object-fit: contain;
+  display: block;
 }
 
 .meadow-footer .brand__title {
@@ -410,6 +395,10 @@
 
   .meadow-footer .brand {
     grid-column: 1 / -1;
+  }
+
+  .meadow-footer .brand__logo-img {
+    height: 32px;
   }
 
   .meadow-footer .brand__title {
