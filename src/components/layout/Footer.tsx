@@ -90,43 +90,6 @@ export default function Footer() {
           <p className="brand__copy">
             © 2026 Namah Experiences Pvt Ltd. · Made for Sacred Yatras.
           </p>
-
-          <p className="brand__by">
-            <span>Curated with</span>
-            <span className="brand__heart" aria-label="devotion">
-              🪔
-            </span>
-            <span>by</span>
-            <span className="brand__author">
-              <span className="brand__avatar" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <rect width="24" height="24" fill="#e6e6e3" />
-                  <circle cx="12" cy="9.2" r="4.4" fill="#E85D26" />
-                  <path d="M3 25c0-6 4-9.4 9-9.4S21 19 21 25Z" fill="#1b1b1b" />
-                </svg>
-              </span>
-              <span>Namah Concierge</span>
-            </span>
-          </p>
-
-          <ul className="brand__status" aria-label="Namah concierge status">
-            <li className="chip">
-              <span className="chip__dot" aria-hidden="true" />
-              <span>2,400+ Yatris Blessed</span>
-            </li>
-            <li className="chip">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-              </svg>
-              <span>Priority VIP Darshan</span>
-            </li>
-            <li className="chip">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z" />
-              </svg>
-              <span>Rated 4.9 by Families</span>
-            </li>
-          </ul>
         </div>
 
         {/* Column 1: Sacred Yatras */}
