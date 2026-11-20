@@ -43,7 +43,7 @@ export default function CarouselSection() {
     // Camera
     let isMobile = width <= 768;
     let isTablet = width <= 1024;
-    const getCameraZ = () => (isMobile ? 3.0 : isTablet ? 2 : 1);
+    const getCameraZ = () => (isMobile ? 3.0 : isTablet ? 1.0 : 0.4);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.set(0, 0, getCameraZ());
@@ -56,8 +56,12 @@ export default function CarouselSection() {
 
     // Group
     const group = new THREE.Group();
-    group.position.z = isMobile ? 0 : 3;
+    group.position.z = isMobile ? 0 : 0.0;
     group.position.y = isMobile ? -0.16 : 0;
+    if (!isMobile) {
+      // Offset by half-step so 2 cards sit side-by-side symmetrically
+      group.rotation.y = Math.PI / IMAGE_NAMES.length;
+    }
     scene.add(group);
 
     // Textures & Images
@@ -68,8 +72,8 @@ export default function CarouselSection() {
 
     const mouse = new THREE.Vector2(0.5, 0.5);
     let velocity = 0;
-    const friction = isMobile ? 0.92 : 0.7;
-    const scrollSensitivity = 0.0002;
+    const friction = isMobile ? 0.90 : 0.85;
+    const scrollSensitivity = 0.00008;
     let lastTouchX = 0;
     let lastTouchY = 0;
     let lastWindowScrollY = typeof window !== "undefined" ? window.scrollY : 0;
@@ -116,8 +120,8 @@ export default function CarouselSection() {
           mesh.position.set(i * cardSpacing, 0, 0);
           mesh.rotation.set(0, 0, 0);
         } else {
-          // 3D Cylinder on Desktop
-          const radius = 4.5;
+          // 3D Cylinder on Desktop (tight gap, 2 cards prominent at a time)
+          const radius = 2.4;
           const angle = (i / count) * Math.PI * 2;
           mesh.position.x = Math.sin(angle) * radius;
           mesh.position.z = Math.cos(angle) * radius;
@@ -134,7 +138,7 @@ export default function CarouselSection() {
     // Input Events
     const handleWheel = (e: WheelEvent) => {
       if (isMobile) {
-        targetProgress += e.deltaY * 0.002;
+        targetProgress += e.deltaY * 0.0006;
         targetProgress = THREE.MathUtils.clamp(targetProgress, 0, count - 1);
       } else {
         velocity += e.deltaY * scrollSensitivity;
@@ -147,10 +151,10 @@ export default function CarouselSection() {
       lastWindowScrollY = currentScrollY;
 
       if (isMobile) {
-        targetProgress += deltaScroll * 0.0022;
+        targetProgress += deltaScroll * 0.0006;
         targetProgress = THREE.MathUtils.clamp(targetProgress, 0, count - 1);
       } else {
-        velocity += deltaScroll * 0.0022;
+        velocity += deltaScroll * 0.0004;
       }
     };
 
@@ -169,17 +173,17 @@ export default function CarouselSection() {
       const deltaY = lastTouchY - y;
 
       if (isMobile) {
-        // Horizontal swipe moves cards
+        // Gentle, tactile horizontal swipe
         if (Math.abs(deltaX) > Math.abs(deltaY) * 0.5) {
-          targetProgress += deltaX * 0.0045;
+          targetProgress += deltaX * 0.0016;
         } else {
-          // Vertical swipe also scrolls card-wise smoothly
-          targetProgress += deltaY * 0.0028;
+          // Gentle vertical swipe
+          targetProgress += deltaY * 0.0008;
         }
         targetProgress = THREE.MathUtils.clamp(targetProgress, 0, count - 1);
       } else {
         if (Math.abs(deltaX) > Math.abs(deltaY) * 0.7) {
-          velocity += deltaX * 0.002;
+          velocity += deltaX * 0.0006;
         }
       }
       lastTouchX = x;
@@ -213,7 +217,7 @@ export default function CarouselSection() {
       isMobile = width <= 768;
       isTablet = width <= 1024;
 
-      group.position.z = isMobile ? 0 : 3;
+      group.position.z = isMobile ? 0 : 0.4;
       group.position.y = isMobile ? -0.16 : 0;
 
       camera.aspect = width / height;
@@ -225,7 +229,7 @@ export default function CarouselSection() {
 
       meshes.forEach((mesh, i) => {
         if (!isMobile) {
-          const r = 4.5;
+          const r = 2.4;
           const angle = (i / count) * Math.PI * 2;
           mesh.position.x = Math.sin(angle) * r;
           mesh.position.z = Math.cos(angle) * r;
@@ -250,10 +254,10 @@ export default function CarouselSection() {
         // Mobile: Card-wise smooth interpolation & snap
         if (!isUserInteracting) {
           const targetSnap = Math.round(targetProgress);
-          targetProgress += (targetSnap - targetProgress) * 0.08;
+          targetProgress += (targetSnap - targetProgress) * 0.05;
         }
 
-        mobileProgress += (targetProgress - mobileProgress) * 0.14;
+        mobileProgress += (targetProgress - mobileProgress) * 0.08;
         group.rotation.set(0, 0, 0);
 
         const cardSpacing = 1.18;
