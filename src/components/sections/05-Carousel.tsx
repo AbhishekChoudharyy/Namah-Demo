@@ -121,7 +121,7 @@ export default function CarouselSection() {
           mesh.rotation.set(0, 0, 0);
         } else {
           // 3D Cylinder on Desktop (tight gap, 2 cards prominent at a time)
-          const radius = 2.4;
+          const radius = 2.15;
           const angle = (i / count) * Math.PI * 2;
           mesh.position.x = Math.sin(angle) * radius;
           mesh.position.z = Math.cos(angle) * radius;
@@ -217,7 +217,7 @@ export default function CarouselSection() {
       isMobile = width <= 768;
       isTablet = width <= 1024;
 
-      group.position.z = isMobile ? 0 : 0.4;
+      group.position.z = isMobile ? 0 : 0.0;
       group.position.y = isMobile ? -0.16 : 0;
 
       camera.aspect = width / height;
@@ -229,7 +229,7 @@ export default function CarouselSection() {
 
       meshes.forEach((mesh, i) => {
         if (!isMobile) {
-          const r = 2.4;
+          const r = 2.15;
           const angle = (i / count) * Math.PI * 2;
           mesh.position.x = Math.sin(angle) * r;
           mesh.position.z = Math.cos(angle) * r;
