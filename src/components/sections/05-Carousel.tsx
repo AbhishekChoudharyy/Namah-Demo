@@ -30,7 +30,7 @@ export default function CarouselSection() {
 
     // Scene
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#F0E7D2');
+    scene.background = new THREE.Color("#F0E7D2");
 
     // Lights
     const ambientLight = new THREE.AmbientLight("#ffffff", 0.5);
@@ -41,9 +41,9 @@ export default function CarouselSection() {
     scene.add(directionalLight);
 
     // Camera
-    const isMobile = width <= 768;
-    const isTablet = width <= 1024;
-    const getCameraZ = () => (isMobile ? 3.6 : isTablet ? 2 : 1);
+    let isMobile = width <= 768;
+    let isTablet = width <= 1024;
+    const getCameraZ = () => (isMobile ? 3.0 : isTablet ? 2 : 1);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.set(0, 0, getCameraZ());
@@ -57,12 +57,11 @@ export default function CarouselSection() {
     // Group
     const group = new THREE.Group();
     group.position.z = isMobile ? 0 : 3;
-    group.position.y = isMobile ? -0.22 : 0;
+    group.position.y = isMobile ? -0.16 : 0;
     scene.add(group);
 
     // Textures & Images
     const textureLoader = new THREE.TextureLoader();
-    const radius = isMobile ? 2.3 : 4.5;
     const count = IMAGE_NAMES.length;
     const meshes: THREE.Mesh[] = [];
     const loadedTextures: THREE.Texture[] = [];
@@ -75,11 +74,16 @@ export default function CarouselSection() {
     let lastTouchY = 0;
     let lastWindowScrollY = typeof window !== "undefined" ? window.scrollY : 0;
 
+    // Mobile Card-wise tracking
+    let targetProgress = 0;
+    let mobileProgress = 0;
+    let isUserInteracting = false;
+
     IMAGE_NAMES.forEach((name, i) => {
       const texture = textureLoader.load(`/textures/${name}.jpg`, (tex) => {
         const img = tex.image as HTMLImageElement;
         const aspect = img && img.width && img.height ? img.width / img.height : 1.777;
-        const planeHeight = isMobile ? 0.8 : 1.0;
+        const planeHeight = isMobile ? 0.64 : 1.0;
         const geometry = new THREE.PlaneGeometry(planeHeight * aspect, planeHeight, 32, 32);
 
         const material = new THREE.ShaderMaterial({
@@ -97,6 +101,7 @@ export default function CarouselSection() {
             },
             uStereoRadius: { value: 0.2 },
             uStereoStrength: { value: 0.04 },
+            uOpacity: { value: 1.0 },
           },
           side: THREE.DoubleSide,
           transparent: true,
@@ -104,11 +109,20 @@ export default function CarouselSection() {
         });
 
         const mesh = new THREE.Mesh(geometry, material);
-        const angle = (i / count) * Math.PI * 2;
 
-        mesh.position.x = Math.sin(angle) * radius;
-        mesh.position.z = Math.cos(angle) * radius;
-        mesh.lookAt(0, 0, 0);
+        if (isMobile) {
+          // Card-wise horizontal alignment on mobile
+          const cardSpacing = 1.18;
+          mesh.position.set(i * cardSpacing, 0, 0);
+          mesh.rotation.set(0, 0, 0);
+        } else {
+          // 3D Cylinder on Desktop
+          const radius = 4.5;
+          const angle = (i / count) * Math.PI * 2;
+          mesh.position.x = Math.sin(angle) * radius;
+          mesh.position.z = Math.cos(angle) * radius;
+          mesh.lookAt(0, 0, 0);
+        }
 
         group.add(mesh);
         meshes.push(mesh);
@@ -119,18 +133,30 @@ export default function CarouselSection() {
 
     // Input Events
     const handleWheel = (e: WheelEvent) => {
-      velocity += e.deltaY * scrollSensitivity;
+      if (isMobile) {
+        targetProgress += e.deltaY * 0.002;
+        targetProgress = THREE.MathUtils.clamp(targetProgress, 0, count - 1);
+      } else {
+        velocity += e.deltaY * scrollSensitivity;
+      }
     };
 
     const handleWindowScroll = () => {
       const currentScrollY = window.scrollY;
       const deltaScroll = currentScrollY - lastWindowScrollY;
       lastWindowScrollY = currentScrollY;
-      velocity += deltaScroll * 0.0022;
+
+      if (isMobile) {
+        targetProgress += deltaScroll * 0.0022;
+        targetProgress = THREE.MathUtils.clamp(targetProgress, 0, count - 1);
+      } else {
+        velocity += deltaScroll * 0.0022;
+      }
     };
 
     const handleTouchStart = (e: TouchEvent) => {
       if (!e.touches[0]) return;
+      isUserInteracting = true;
       lastTouchX = e.touches[0].clientX;
       lastTouchY = e.touches[0].clientY;
     };
@@ -142,15 +168,26 @@ export default function CarouselSection() {
       const deltaX = lastTouchX - x;
       const deltaY = lastTouchY - y;
 
-      // Horizontal swipe rotates cylinder directly
-      if (Math.abs(deltaX) > Math.abs(deltaY) * 0.5) {
-        velocity += deltaX * 0.003;
+      if (isMobile) {
+        // Horizontal swipe moves cards
+        if (Math.abs(deltaX) > Math.abs(deltaY) * 0.5) {
+          targetProgress += deltaX * 0.0045;
+        } else {
+          // Vertical swipe also scrolls card-wise smoothly
+          targetProgress += deltaY * 0.0028;
+        }
+        targetProgress = THREE.MathUtils.clamp(targetProgress, 0, count - 1);
       } else {
-        // Vertical thumb scroll also drives the cylinder smoothly
-        velocity += deltaY * 0.0022;
+        if (Math.abs(deltaX) > Math.abs(deltaY) * 0.7) {
+          velocity += deltaX * 0.002;
+        }
       }
       lastTouchX = x;
       lastTouchY = y;
+    };
+
+    const handleTouchEnd = () => {
+      isUserInteracting = false;
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -165,6 +202,7 @@ export default function CarouselSection() {
     window.addEventListener("scroll", handleWindowScroll, { passive: true });
     container.addEventListener("touchstart", handleTouchStart, { passive: true });
     container.addEventListener("touchmove", handleTouchMove, { passive: true });
+    container.addEventListener("touchend", handleTouchEnd, { passive: true });
     container.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     // Resize
@@ -172,26 +210,27 @@ export default function CarouselSection() {
       if (!container) return;
       width = container.clientWidth || window.innerWidth;
       height = container.clientHeight || window.innerHeight;
-      const isMob = width <= 768;
-      const isTab = width <= 1024;
-      const r = isMob ? 2.3 : 4.5;
+      isMobile = width <= 768;
+      isTablet = width <= 1024;
 
-      group.position.z = isMob ? 0 : 3;
-      group.position.y = isMob ? -0.22 : 0;
+      group.position.z = isMobile ? 0 : 3;
+      group.position.y = isMobile ? -0.16 : 0;
 
       camera.aspect = width / height;
-      camera.position.set(0, 0, isMob ? 3.6 : isTab ? 2 : 1);
+      camera.position.set(0, 0, getCameraZ());
       camera.updateProjectionMatrix();
 
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
       meshes.forEach((mesh, i) => {
-        const angle = (i / count) * Math.PI * 2;
-        mesh.position.x = Math.sin(angle) * r;
-        mesh.position.z = Math.cos(angle) * r;
-        mesh.lookAt(0, 0, 0);
-
+        if (!isMobile) {
+          const r = 4.5;
+          const angle = (i / count) * Math.PI * 2;
+          mesh.position.x = Math.sin(angle) * r;
+          mesh.position.z = Math.cos(angle) * r;
+          mesh.lookAt(0, 0, 0);
+        }
         const mat = mesh.material as THREE.ShaderMaterial;
         mat.uniforms.uResolution.value.set(width * pixelRatio, height * pixelRatio);
       });
@@ -205,20 +244,52 @@ export default function CarouselSection() {
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-
       const elapsed = (performance.now() - startTime) / 1000;
 
-      if (Math.abs(velocity) < 0.0005) {
-        group.rotation.y += 0.0005;
-      }
+      if (isMobile) {
+        // Mobile: Card-wise smooth interpolation & snap
+        if (!isUserInteracting) {
+          const targetSnap = Math.round(targetProgress);
+          targetProgress += (targetSnap - targetProgress) * 0.08;
+        }
 
-      group.rotation.y += velocity;
-      velocity *= friction;
+        mobileProgress += (targetProgress - mobileProgress) * 0.14;
+        group.rotation.set(0, 0, 0);
 
-      for (const mesh of meshes) {
-        const mat = mesh.material as THREE.ShaderMaterial;
-        mat.uniforms.uTime.value = elapsed;
-        mat.uniforms.uMouse.value.set(mouse.x, mouse.y);
+        const cardSpacing = 1.18;
+        meshes.forEach((mesh, i) => {
+          const diff = i - mobileProgress;
+          mesh.position.x = diff * cardSpacing;
+          mesh.position.y = 0;
+          mesh.position.z = -Math.abs(diff) * 0.22;
+          mesh.rotation.y = -diff * 0.08;
+          mesh.rotation.x = 0;
+          mesh.rotation.z = 0;
+
+          const dist = Math.abs(diff);
+          const scale = THREE.MathUtils.clamp(1.0 - dist * 0.12, 0.85, 1.0);
+          mesh.scale.set(scale, scale, 1);
+
+          const mat = mesh.material as THREE.ShaderMaterial;
+          mat.uniforms.uOpacity.value = THREE.MathUtils.clamp(1.0 - dist * 0.65, 0.0, 1.0);
+          mat.uniforms.uTime.value = elapsed;
+          mat.uniforms.uMouse.value.set(mouse.x, mouse.y);
+        });
+      } else {
+        // Desktop: full 3D cylinder
+        if (Math.abs(velocity) < 0.0005) {
+          group.rotation.y += 0.0005;
+        }
+
+        group.rotation.y += velocity;
+        velocity *= friction;
+
+        for (const mesh of meshes) {
+          const mat = mesh.material as THREE.ShaderMaterial;
+          mat.uniforms.uOpacity.value = 1.0;
+          mat.uniforms.uTime.value = elapsed;
+          mat.uniforms.uMouse.value.set(mouse.x, mouse.y);
+        }
       }
 
       renderer.render(scene, camera);
@@ -233,6 +304,7 @@ export default function CarouselSection() {
       container.removeEventListener("wheel", handleWheel);
       container.removeEventListener("touchstart", handleTouchStart);
       container.removeEventListener("touchmove", handleTouchMove);
+      container.removeEventListener("touchend", handleTouchEnd);
       container.removeEventListener("mousemove", handleMouseMove);
 
       meshes.forEach((mesh) => {
