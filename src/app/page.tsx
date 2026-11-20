@@ -5,6 +5,8 @@ import Philosophy from "@/components/sections/02-Philosophy";
 import Journey from "@/components/sections/04-Journey";
 import Footer from "@/components/layout/Footer";
 
+export const dynamic = "force-static";
+
 export default function Home() {
   return (
     <main className="w-full min-h-screen">

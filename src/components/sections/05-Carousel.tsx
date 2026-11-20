@@ -49,10 +49,16 @@ export default function CarouselSection() {
     camera.position.set(0, 0, getCameraZ());
     scene.add(camera);
 
-    // Renderer
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(pixelRatio);
+    // Renderer (Safe WebGL initialization)
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(pixelRatio, 2));
+    } catch (e) {
+      console.warn("[Namah 3D Carousel] WebGL not supported or context limit reached:", e);
+      return;
+    }
 
     // Group
     const group = new THREE.Group();
@@ -317,7 +323,7 @@ export default function CarouselSection() {
       });
 
       loadedTextures.forEach((tex) => tex.dispose());
-      renderer.dispose();
+      renderer?.dispose();
     };
   }, []);
 
