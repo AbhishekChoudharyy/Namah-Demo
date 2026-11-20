@@ -31,13 +31,18 @@ class Engine {
     this.scroll = new Scroll(this.camera, this.experience.gallery, this.debug)
 
     // Renderer
-    this.renderer = new THREE.WebGLRenderer({
-      canvas: this.canvas,
-      antialias: true,
-    })
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-    this.renderer.outputColorSpace = THREE.SRGBColorSpace
-    this.renderer.autoClear = false
+    try {
+      this.renderer = new THREE.WebGLRenderer({
+        canvas: this.canvas,
+        antialias: true,
+      })
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+      this.renderer.outputColorSpace = THREE.SRGBColorSpace
+      this.renderer.autoClear = false
+    } catch (e) {
+      console.warn("WebGL renderer creation failed:", e)
+      this.renderer = null
+    }
 
     this.isDisposed = false
 
@@ -94,7 +99,7 @@ class Engine {
   resize() {
     const width = this.canvas.clientWidth || window.innerWidth || 1
     const height = this.canvas.clientHeight || window.innerHeight || 1
-    if (width <= 0 || height <= 0) return
+    if (width <= 0 || height <= 0 || !this.renderer) return
 
     this.camera.aspect = width / height
     this.camera.updateProjectionMatrix()
@@ -137,11 +142,13 @@ class Engine {
     this.scroll.update()
     this.experience.update(time, this.camera, this.scroll)
 
-    this.renderer.clear(true, true, true)
-    this.experience.background.render(this.renderer)
-    this.renderer.clearDepth()
-    this.renderer.render(this.scene, this.camera)
-    this.experience.label.render()
+    if (this.renderer) {
+      this.renderer.clear(true, true, true)
+      this.experience.background.render(this.renderer)
+      this.renderer.clearDepth()
+      this.renderer.render(this.scene, this.camera)
+      this.experience.label.render()
+    }
     this.stats?.end()
   }
 

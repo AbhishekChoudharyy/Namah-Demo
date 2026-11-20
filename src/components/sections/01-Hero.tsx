@@ -16,34 +16,39 @@ export default function Hero() {
     const canvas = canvasRef.current;
     if (!section || !canvas) return;
 
-    const engine = new Engine(canvas);
+    let engine: Engine | null = null;
     let scrollTrigger: ScrollTrigger | null = null;
 
-    engine
-      .init()
-      .then(() => {
-        // Track-based Sticky Scroll: pins 100vh viewport while scrubbing camera to last scroll
-        scrollTrigger = ScrollTrigger.create({
-          trigger: section,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.6,
-          onUpdate: (self) => {
-            if (!engine.scroll) return;
-            const maxScroll = engine.scroll.scrollFromCameraZ(
-              engine.scroll.minCameraZ
-            );
-            engine.scroll.scrollTarget = self.progress * maxScroll;
-          },
+    try {
+      engine = new Engine(canvas);
+      engine
+        .init()
+        .then(() => {
+          // Track-based Sticky Scroll: pins 100vh viewport while scrubbing camera to last scroll
+          scrollTrigger = ScrollTrigger.create({
+            trigger: section,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.6,
+            onUpdate: (self) => {
+              if (!engine || !engine.scroll) return;
+              const maxScroll = engine.scroll.scrollFromCameraZ(
+                engine.scroll.minCameraZ
+              );
+              engine.scroll.scrollTarget = self.progress * maxScroll;
+            },
+          });
+        })
+        .catch((error) => {
+          console.warn("Engine initialization failed", error);
         });
-      })
-      .catch((error) => {
-        console.error("Engine initialization failed", error);
-      });
+    } catch (err) {
+      console.warn("WebGL Engine initialization skipped", err);
+    }
 
     return () => {
       scrollTrigger?.kill();
-      engine.dispose();
+      engine?.dispose();
     };
   }, []);
 
