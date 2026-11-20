@@ -1,0 +1,85 @@
+.carousel-section {
+	position: relative;
+	width: 100%;
+	height: 100vh;
+	background: #ffffff;
+	color: #000000;
+	overflow: hidden;
+	z-index: 40;
+}
+
+.carousel-section .webgl {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	outline: none;
+	display: block;
+}
+
+.carousel-section .overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 2rem;
+	z-index: 10;
+	pointer-events: none;
+}
+
+.carousel-section .overlay > * {
+	pointer-events: auto;
+}
+
+.carousel-section .title {
+	font-size: 1.25rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	color: #111111;
+	margin: 0;
+}
+
+.carousel-section .description {
+	font-style: italic;
+	font-size: 0.85rem;
+	color: #666666;
+	margin-top: 0.25rem;
+}
+
+.carousel-section .link {
+	display: inline-block;
+	margin-top: 0.5rem;
+	font-size: 0.8rem;
+	color: #111111;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	transition: opacity 0.2s;
+}
+
+.carousel-section .link:hover {
+	opacity: 0.5;
+}
+
+.carousel-section .cta {
+	font-style: italic;
+	font-size: 0.85rem;
+	color: #222222;
+	position: absolute;
+	bottom: 2.5rem;
+	left: 50%;
+	transform: translateX(-50%);
+	animation: carouselPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+	opacity: 0.5;
+	pointer-events: none;
+	letter-spacing: 0.04em;
+	z-index: 10;
+}
+
+@keyframes carouselPulse {
+	0%, 100% {
+		opacity: 0.5;
+	}
+	50% {
+		opacity: 0.2;
+	}
+}

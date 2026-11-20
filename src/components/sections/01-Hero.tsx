@@ -1,0 +1,64 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Engine } from "@/Experience/Engine";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function Hero() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const canvas = canvasRef.current;
+    if (!section || !canvas) return;
+
+    const engine = new Engine(canvas);
+    let scrollTrigger: ScrollTrigger | null = null;
+
+    engine
+      .init()
+      .then(() => {
+        // Track-based Sticky Scroll: pins 100vh viewport while scrubbing camera to last scroll
+        scrollTrigger = ScrollTrigger.create({
+          trigger: section,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.6,
+          onUpdate: (self) => {
+            if (!engine.scroll) return;
+            const maxScroll = engine.scroll.scrollFromCameraZ(
+              engine.scroll.minCameraZ
+            );
+            engine.scroll.scrollTarget = self.progress * maxScroll;
+          },
+        });
+      })
+      .catch((error) => {
+        console.error("Engine initialization failed", error);
+      });
+
+    return () => {
+      scrollTrigger?.kill();
+      engine.dispose();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="depth-gallery"
+      className="relative w-full h-[380vh] bg-white z-10"
+    >
+      {/* Sticky Full-Viewport Container: stays pinned while camera travels through all flowers */}
+      <div className="sticky top-0 w-full h-screen overflow-hidden bg-white select-none">
+        <div className="content absolute inset-0 w-full h-full pointer-events-none">
+          <canvas ref={canvasRef} className="webgl"></canvas>
+        </div>
+      </div>
+    </section>
+  );
+}
