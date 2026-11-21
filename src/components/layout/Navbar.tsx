@@ -78,9 +78,14 @@ export default function Navbar() {
   };
 
   useEffect(() => {
+    let ticking = false;
+    let currentDarkBg = true;
+    let currentFooterActive = false;
+
     const handleCarouselEvent = (e: Event) => {
       const customEvent = e as CustomEvent<{ active: boolean }>;
-      setIsCarouselActive(Boolean(customEvent.detail?.active));
+      const nextActive = Boolean(customEvent.detail?.active);
+      setIsCarouselActive((prev) => (prev !== nextActive ? nextActive : prev));
     };
 
     window.addEventListener("namah-carousel-active", handleCarouselEvent);
@@ -91,7 +96,7 @@ export default function Navbar() {
       }
     };
 
-    const handleScroll = () => {
+    const updateScrollMetrics = () => {
       const scrollY = window.scrollY;
       const vh = window.innerHeight;
 
@@ -105,22 +110,37 @@ export default function Navbar() {
 
       // Hero & intro photo are dark background; others are warm light cream
       const isDark = scrollY <= vh * 0.85 || isOverIntroImage;
-      setIsDarkBg(isDark);
+      if (isDark !== currentDarkBg) {
+        currentDarkBg = isDark;
+        setIsDarkBg(isDark);
+      }
 
       // Check footer visibility (only active when scrolled deep into page)
       const footer = document.querySelector("footer") || document.getElementById("footer");
       if (footer) {
         const rect = footer.getBoundingClientRect();
         const inFooter = scrollY > 1500 && rect.top <= vh && rect.bottom >= 0;
-        setIsFooterActive(inFooter);
-      } else {
+        if (inFooter !== currentFooterActive) {
+          currentFooterActive = inFooter;
+          setIsFooterActive(inFooter);
+        }
+      } else if (currentFooterActive) {
+        currentFooterActive = false;
         setIsFooterActive(false);
+      }
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(updateScrollMetrics);
+        ticking = true;
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    updateScrollMetrics();
 
     return () => {
       window.removeEventListener("namah-carousel-active", handleCarouselEvent);

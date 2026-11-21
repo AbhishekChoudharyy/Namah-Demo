@@ -32,13 +32,19 @@ class Engine {
 
     // Renderer
     try {
+      const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768
       this.renderer = new THREE.WebGLRenderer({
         canvas: this.canvas,
-        antialias: true,
+        antialias: !isMobile,
       })
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+      this.renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2))
       this.renderer.outputColorSpace = THREE.SRGBColorSpace
       this.renderer.autoClear = false
+
+      this.canvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault()
+        this.stop()
+      }, false)
     } catch (e) {
       console.warn("WebGL renderer creation failed:", e)
       this.renderer = null
@@ -143,11 +149,15 @@ class Engine {
     this.experience.update(time, this.camera, this.scroll)
 
     if (this.renderer) {
-      this.renderer.clear(true, true, true)
-      this.experience.background.render(this.renderer)
-      this.renderer.clearDepth()
-      this.renderer.render(this.scene, this.camera)
-      this.experience.label.render()
+      try {
+        this.renderer.clear(true, true, true)
+        this.experience.background.render(this.renderer)
+        this.renderer.clearDepth()
+        this.renderer.render(this.scene, this.camera)
+        this.experience.label.render()
+      } catch (err) {
+        console.warn("[Namah Engine] Render frame skipped:", err)
+      }
     }
     this.stats?.end()
   }

@@ -26,7 +26,9 @@ export default function CarouselSection() {
 
     let width = container.clientWidth || window.innerWidth;
     let height = container.clientHeight || window.innerHeight;
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    let isMobile = width <= 768;
+    let isTablet = width <= 1024;
+    const pixelRatio = isMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
 
     // Scene
     const scene = new THREE.Scene();
@@ -41,8 +43,6 @@ export default function CarouselSection() {
     scene.add(directionalLight);
 
     // Camera
-    let isMobile = width <= 768;
-    let isTablet = width <= 1024;
     const getCameraZ = () => (isMobile ? 3.0 : isTablet ? 1.0 : 0.4);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
@@ -52,13 +52,22 @@ export default function CarouselSection() {
     // Renderer (Safe WebGL initialization)
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true, powerPreference: "high-performance" });
       renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(pixelRatio, 2));
+      renderer.setPixelRatio(pixelRatio);
     } catch (e) {
       console.warn("[Namah 3D Carousel] WebGL not supported or context limit reached:", e);
       return;
     }
+
+    // Context lost safe-guard
+    let isContextLost = false;
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      isContextLost = true;
+      cancelAnimationFrame(animationFrameId);
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
 
     // Group
     const group = new THREE.Group();
@@ -302,13 +311,20 @@ export default function CarouselSection() {
         }
       }
 
-      renderer.render(scene, camera);
+      if (!isContextLost) {
+        try {
+          renderer.render(scene, camera);
+        } catch (err) {
+          console.warn("[Namah Carousel] Frame render skipped:", err);
+        }
+      }
     };
 
     animate();
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("scroll", handleWindowScroll);
       container.removeEventListener("wheel", handleWheel);

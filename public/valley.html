@@ -403,6 +403,7 @@
     }, { passive: true });
 
     let touchStartY = 0;
+    let isScrollingParent = false;
     window.addEventListener('touchstart', (e) => {
       if (e.touches && e.touches.length > 0) touchStartY = e.touches[0].clientY;
     }, { passive: true });
@@ -411,7 +412,15 @@
       if (e.touches && e.touches.length > 0 && window.parent && window.parent !== window) {
         const deltaY = touchStartY - e.touches[0].clientY;
         touchStartY = e.touches[0].clientY;
-        window.parent.scrollBy({ top: deltaY, behavior: 'auto' });
+        if (!isScrollingParent) {
+          isScrollingParent = true;
+          requestAnimationFrame(() => {
+            try {
+              window.parent.scrollBy({ top: deltaY, behavior: 'auto' });
+            } catch (err) {}
+            isScrollingParent = false;
+          });
+        }
       }
     }, { passive: true });
 

@@ -133,6 +133,7 @@ export default function Journey() {
       };
 
       const carouselEl = section.querySelector(".carousel-layer") as HTMLElement | null;
+      let lastActiveState = false;
 
       // 8. Main scroll-driven timeline combining reveal, zoom & content toggle
       const mainTimeline = gsap.timeline({
@@ -145,9 +146,12 @@ export default function Journey() {
             if (carouselEl) {
               const op = parseFloat(window.getComputedStyle(carouselEl).opacity);
               const active = op > 0.35;
-              window.dispatchEvent(
-                new CustomEvent("namah-carousel-active", { detail: { active } })
-              );
+              if (active !== lastActiveState) {
+                lastActiveState = active;
+                window.dispatchEvent(
+                  new CustomEvent("namah-carousel-active", { detail: { active } })
+                );
+              }
             }
           },
         },
