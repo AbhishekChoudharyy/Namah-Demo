@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 const SECTIONS = [
   { id: "01", name: "Sacred Horizons", desc: "When the divine calls", href: "#seam-hero" },
@@ -16,6 +16,66 @@ export default function Navbar() {
   const [isDarkBg, setIsDarkBg] = useState(true);
   const [isCarouselActive, setIsCarouselActive] = useState(false);
   const [isFooterActive, setIsFooterActive] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audio = new Audio("/valley/audio/ge-ambient.mp3");
+    audio.loop = true;
+    audio.volume = 0.45;
+    audioRef.current = audio;
+
+    const cleanupListeners = () => {
+      window.removeEventListener("pointerdown", startAudio);
+      window.removeEventListener("touchstart", startAudio);
+      window.removeEventListener("click", startAudio);
+      window.removeEventListener("keydown", startAudio);
+      window.removeEventListener("scroll", startAudio);
+    };
+
+    const startAudio = () => {
+      if (audioRef.current && audioRef.current.paused) {
+        audioRef.current.play().then(() => {
+          setIsPlaying(true);
+        }).catch(() => {});
+      }
+      cleanupListeners();
+    };
+
+    // 1. Direct autoplay attempt on start
+    audio.play().then(() => {
+      setIsPlaying(true);
+    }).catch(() => {
+      // 2. Fallback: activate instantly on first touch / click / scroll / key
+      window.addEventListener("pointerdown", startAudio, { once: true });
+      window.addEventListener("touchstart", startAudio, { once: true });
+      window.addEventListener("click", startAudio, { once: true });
+      window.addEventListener("keydown", startAudio, { once: true });
+      window.addEventListener("scroll", startAudio, { once: true });
+    });
+
+    return () => {
+      cleanupListeners();
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+    };
+  }, []);
+
+  const toggleSound = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!audioRef.current) return;
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch((err) => {
+        console.warn("Audio play prevented:", err);
+      });
+    }
+  };
 
   useEffect(() => {
     const handleCarouselEvent = (e: Event) => {
@@ -125,8 +185,31 @@ export default function Navbar() {
           />
         </a>
 
-        {/* Right: Plan My Journey CTA + Hamburger Button */}
+        {/* Right: Sound Toggle + Plan My Journey CTA + Hamburger Button */}
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
+          {/* Ambient Sound Toggle Button */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={isPlaying ? "Mute Ambient Sound" : "Play Ambient Sound"}
+            title={isPlaying ? "Mute Ambient Sound" : "Play Ambient Sound"}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#151510] text-[#f5efe2] hover:bg-black border border-white/10 flex items-center justify-center shadow-lg transition-all duration-200 cursor-pointer group hover:scale-105"
+          >
+            {isPlaying ? (
+              <div className="flex items-center gap-[2.5px] h-3.5">
+                <span className="w-[2px] bg-[#f5efe2] rounded-full animate-pulse h-2.5" />
+                <span className="w-[2px] bg-[#C5A059] rounded-full animate-pulse h-3.5" />
+                <span className="w-[2px] bg-[#f5efe2] rounded-full animate-pulse h-2" />
+              </div>
+            ) : (
+              <svg className="w-4 h-4 text-[#f5efe2]/70 group-hover:text-[#f5efe2] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+            )}
+          </button>
+
           {/* Plan My Journey Button */}
           <button
             type="button"

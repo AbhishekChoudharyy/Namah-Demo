@@ -359,13 +359,7 @@
           <path d="M4 12h16M14 6l6 6-6 6" />
         </svg></a>
     </section>
-    <div class="corner"><span>Scroll to wander</span><i></i>
-      <button class="sound" id="sound" aria-pressed="false" aria-label="Ambient sound"><svg viewBox="0 0 24 24">
-          <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z" />
-          <path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
-          <path class="x" d="m16 10 4 4m0-4-4 4" />
-        </svg></button>
-    </div>
+    <div class="corner"><span>Scroll to wander</span><i></i></div>
   </div>
   <div class="loader" id="loader"><span></span></div>
 
@@ -395,9 +389,6 @@
     const valley = new Valley(document.getElementById('valley'),
       () => document.getElementById('loader').classList.add('gone'),
       () => { if (!introShown) { introShown = true; document.getElementById('ui').classList.add('on') } });
-    audioStore().initAudio();
-    const sound = document.getElementById('sound');
-    sound.onclick = () => { const s = audioStore(); if (!s.isInitialized) return; const muted = s.toggleMute(); sound.setAttribute('aria-pressed', String(!muted)) };
 
     // hovering the arrow eases the camera to a stop and muffles the sound, like the original call to action
     const go = document.getElementById('go');

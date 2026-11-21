@@ -34,15 +34,22 @@ export default function LoadingScreen() {
   return (
     <div
       onClick={dismissLoader}
-      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#ffffff] select-none cursor-pointer transition-all duration-[750ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`wild-loader-container fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#ffffff] select-none cursor-pointer transition-all duration-[750ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isLeaving ? "opacity-0 scale-[1.03] pointer-events-none" : "opacity-100 scale-100 pointer-events-auto"
       }`}
-      style={{
-        // @ts-expect-error custom css variable
-        "--fs": "min(18vh, 12vw)",
-      }}
     >
       <style jsx>{`
+        /* Dynamic Type Scale: Desktop & Mobile */
+        .wild-loader-container {
+          --fs: min(16vh, 10.5vw);
+        }
+
+        @media (max-width: 720px) {
+          .wild-loader-container {
+            --fs: min(12.5vw, 7.5vh);
+          }
+        }
+
         /* Root & Background */
         .wild-loader-bg {
           animation: bgFade 2.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
@@ -72,9 +79,10 @@ export default function LoadingScreen() {
           }
         }
 
-        /* Center Row & Typography */
+        /* Center Row & Typography - Always in a Single Horizontal Line */
         .hero-row {
           display: flex;
+          flex-direction: row;
           align-items: center;
           justify-content: center;
           gap: calc(var(--fs) * 0.02);
@@ -86,10 +94,10 @@ export default function LoadingScreen() {
             gap: calc(var(--fs) * 0.02);
           }
           58% {
-            gap: calc(var(--fs) * 0.038);
+            gap: calc(var(--fs) * 0.035);
           }
           100% {
-            gap: calc(var(--fs) * 0.06);
+            gap: calc(var(--fs) * 0.055);
           }
         }
 
@@ -101,6 +109,7 @@ export default function LoadingScreen() {
           letter-spacing: -0.045em;
           color: #1d1d1d;
           user-select: none;
+          white-space: nowrap;
         }
 
         /* Sleek & Refined Stadium Pill */
@@ -135,7 +144,7 @@ export default function LoadingScreen() {
             clip-path: inset(0% 0);
           }
           100% {
-            width: calc(var(--fs) * 2.5);
+            width: calc(var(--fs) * 2.3);
             clip-path: inset(0% 0);
           }
         }
@@ -156,58 +165,6 @@ export default function LoadingScreen() {
           30%, 100% {
             opacity: 0;
             pointer-events: none;
-          }
-        }
-
-        /* Mobile layout (<= 720px) */
-        @media (max-width: 720px) {
-          :global(:root) {
-            --fs: min(28vw, 14vh);
-          }
-
-          .hero-row {
-            flex-direction: column;
-            gap: calc(var(--fs) * 0.03);
-            animation: wordGapPhone 2.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-          }
-
-          @keyframes wordGapPhone {
-            0%, 14% {
-              gap: calc(var(--fs) * 0.03);
-            }
-            100% {
-              gap: calc(var(--fs) * 0.08);
-            }
-          }
-
-          .pill-container {
-            width: min(calc(100vw - 64px), 250px);
-            height: 1.5px;
-            clip-path: inset(0 50%);
-            animation: pillRevealPhone 2.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-          }
-
-          @keyframes pillRevealPhone {
-            0% {
-              height: 1.5px;
-              clip-path: inset(0 50%);
-            }
-            14% {
-              height: 1.5px;
-              clip-path: inset(0 0%);
-            }
-            30% {
-              height: calc(min(calc(100vw - 64px), 250px) / 2 * 0.1);
-              clip-path: inset(0 0%);
-            }
-            58% {
-              height: calc(min(calc(100vw - 64px), 250px) / 2 * 0.55);
-              clip-path: inset(0 0%);
-            }
-            100% {
-              height: calc(min(calc(100vw - 64px), 250px) / 2);
-              clip-path: inset(0 0%);
-            }
           }
         }
       `}</style>
