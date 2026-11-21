@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wild · Travel Rental Hero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;600;650;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --fs: min(19.6vh, 13.2vw);
+      --page-bg: #ffffff;
+      --paper-bg: #f2f2f1;
+      --ink: #1d1d1d;
+      --secondary: #3a3a3a;
+      --rule: #a9a9a6;
+      --button-bg: #1b1b1b;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--page-bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+      transition: background-color 0.8s ease;
+    }
+
+    /* Paper background layer with S-curves */
+    .bg-paper {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .bg-paper.active {
+      opacity: 0.75;
+    }
+
+    /* Nav bar */
+    .nav {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 0.14em 0.27em;
+      padding-top: max(16px, 0.14em);
+      padding-left: max(20px, 0.27em);
+      padding-right: max(20px, 0.27em);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: max(12px, 0.072em);
+      font-weight: 450;
+      color: var(--secondary);
+      transform: translateY(-140%);
+      opacity: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2em;
+    }
+
+    .nav a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Center Hero Row: WI · pill · LD */
+    .hero-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: -3vh;
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--fs) * 0.026);
+    }
+
+    .word-half {
+      font-size: var(--fs);
+      font-weight: 800;
+      line-height: 0.8;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+    }
+
+    /* Pill */
+    .pill {
+      position: relative;
+      height: calc(var(--fs) * 1.81);
+      width: calc(var(--fs) * 0.012);
+      border-radius: 9999px;
+      overflow: hidden;
+      background-color: #d8d3cf;
+      clip-path: inset(50% 0);
+      flex-shrink: 0;
+    }
+
+    .hairline-cover {
+      position: absolute;
+      inset: 0;
+      background-color: #b9b9b9;
+      z-index: 3;
+      opacity: 1;
+    }
+
+    .pill-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      min-width: calc(var(--fs) * 4.2);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .pill-icons {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.2em;
+      pointer-events: none;
+      opacity: 0;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .pill-icon {
+      width: 0.22em;
+      height: 0.22em;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.2s;
+    }
+
+    .pill-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 0 0.27em 0.2em 0.27em;
+      padding-bottom: max(20px, 0.2em);
+      padding-left: max(20px, 0.27em);
+      padding-right: max(20px, 0.27em);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5em;
+      transform: translateY(160%);
+      opacity: 0;
+    }
+
+    .footer-desc {
+      width: calc(var(--fs) * 1.42);
+      max-width: 380px;
+      font-size: calc(var(--fs) * 0.066);
+      line-height: 1.45;
+      color: var(--secondary);
+    }
+
+    .drop-cap {
+      float: left;
+      font-size: 2.35em;
+      font-weight: 650;
+      line-height: 0.85;
+      padding-right: 0.15em;
+      color: var(--ink);
+    }
+
+    .footer-rule {
+      flex: 1;
+      height: 1px;
+      background-color: var(--rule);
+      transform: scaleX(0);
+      transform-origin: center;
+      margin-bottom: 0.18em;
+    }
+
+    .btn-wild {
+      background-color: var(--button-bg);
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      font-size: max(12px, calc(var(--fs) * 0.07));
+      font-weight: 600;
+      padding: 0.8em 1.8em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s, background-color 0.2s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+
+    .btn-wild:hover {
+      background-color: #000000;
+      transform: scale(1.03);
+    }
+
+    .btn-wild:active {
+      transform: scale(0.97);
+    }
+
+    /* Mobile (<= 720px) */
+    @media (max-width: 720px) {
+      :root {
+        --fs: min(34vw, 16.5vh);
+      }
+
+      .hero-row {
+        flex-direction: column;
+        gap: calc(var(--fs) * 0.03);
+      }
+
+      .pill {
+        width: calc(100vw - 40px);
+        max-width: 380px;
+        height: 1.5px;
+        clip-path: inset(0 50%);
+      }
+
+      .pill-video {
+        min-width: 100%;
+        width: 100%;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1em;
+      }
+
+      .footer-desc {
+        width: 100%;
+        max-width: 100%;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .footer-bottom-row {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+      }
+
+      .footer-rule {
+        margin-bottom: 0;
+      }
+
+      .btn-wild {
+        height: 38px;
+        padding: 0 1.2em;
+        font-size: 12px;
+      }
+
+      .nav-right {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Paper SVG Background with Flowing White S-curves -->
+  <div class="bg-paper" id="bgPaper">
+    <svg width="100%" height="100%" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+      <path d="M-100 850 C300 800, 700 450, 1500 200" stroke="#ffffff" stroke-width="2.5" opacity="0.65" />
+      <path d="M-50 920 C350 820, 750 480, 1550 250" stroke="#ffffff" stroke-width="1.8" opacity="0.75" />
+      <path d="M-150 780 C250 720, 680 390, 1450 150" stroke="#ffffff" stroke-width="3.2" opacity="0.6" />
+      <path d="M0 700 C400 650, 800 320, 1600 100" stroke="#ffffff" stroke-width="2.1" opacity="0.7" />
+      <path d="M-80 620 C320 580, 720 280, 1480 60" stroke="#ffffff" stroke-width="1.6" opacity="0.8" />
+      <path d="M50 540 C450 500, 850 220, 1550 30" stroke="#ffffff" stroke-width="2.8" opacity="0.65" />
+      <path d="M-20 480 C380 430, 780 180, 1520 -10" stroke="#ffffff" stroke-width="1.4" opacity="0.85" />
+      <path d="M100 420 C500 380, 900 140, 1600 -40" stroke="#ffffff" stroke-width="3.5" opacity="0.55" />
+      <path d="M-60 360 C340 320, 740 90, 1460 -70" stroke="#ffffff" stroke-width="1.9" opacity="0.75" />
+      <path d="M40 300 C440 260, 840 50, 1540 -100" stroke="#ffffff" stroke-width="2.4" opacity="0.7" />
+      <path d="M-120 950 C280 880, 700 520, 1500 300" stroke="#ffffff" stroke-width="2.2" opacity="0.65" />
+      <path d="M-30 890 C370 810, 790 440, 1580 220" stroke="#ffffff" stroke-width="1.5" opacity="0.8" />
+      <path d="M80 650 C480 600, 880 290, 1620 80" stroke="#ffffff" stroke-width="3.9" opacity="0.58" />
+      <path d="M-100 510 C300 460, 710 190, 1490 10" stroke="#ffffff" stroke-width="1.7" opacity="0.78" />
+      <path d="M20 740 C420 680, 820 360, 1560 140" stroke="#ffffff" stroke-width="2.6" opacity="0.7" />
+    </svg>
+  </div>
+
+  <!-- Top Nav Bar -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <span>·</span>
+      <a href="#">Features</a>
+      <span>·</span>
+      <a href="#">Templates</a>
+      <span>·</span>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="nav-links nav-right">
+      <a href="#">Instagram</a>
+      <span>·</span>
+      <a href="#">Facebook</a>
+    </div>
+  </nav>
+
+  <!-- Hero Row: WI · pill · LD -->
+  <main class="hero-container">
+    <div class="hero-row" id="heroRow">
+      <span class="word-half">WI</span>
+
+      <div class="pill" id="pill">
+        <div class="hairline-cover" id="hairlineCover"></div>
+        <video
+          class="pill-video"
+          id="pillVideo"
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/175fbbcd-e50a-480c-bab2-ca16d4678322.mp4"
+          poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/726b168c-da47-4682-a255-cc3e02f89bae.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
+
+        <div class="pill-icons" id="pillIcons">
+          <!-- Breeze icon -->
+          <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+          </svg>
+          <!-- Speaker icon -->
+          <svg class="pill-icon" id="speakerIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path id="speakerWaves" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+        </div>
+      </div>
+
+      <span class="word-half">LD</span>
+    </div>
+  </main>
+
+  <!-- Bottom Footer -->
+  <footer class="footer" id="mainFooter">
+    <p class="footer-desc">
+      <span class="drop-cap">E</span>mbark on a wild ride around the world with our travel rental service. Discover breathtaking landscapes and hidden gems on your unforgettable journey.
+    </p>
+
+    <div class="footer-rule" id="footerRule"></div>
+
+    <div class="footer-bottom-row">
+      <button class="btn-wild" id="btnWild">Let's Get Wild</button>
+    </div>
+  </footer>
+
+  <script>
+    // Elements
+    const pill = document.getElementById('pill');
+    const heroRow = document.getElementById('heroRow');
+    const hairlineCover = document.getElementById('hairlineCover');
+    const bgPaper = document.getElementById('bgPaper');
+    const mainNav = document.getElementById('mainNav');
+    const mainFooter = document.getElementById('mainFooter');
+    const footerRule = document.getElementById('footerRule');
+    const pillIcons = document.getElementById('pillIcons');
+    const btnWild = document.getElementById('btnWild');
+    const speakerIcon = document.getElementById('speakerIcon');
+    const speakerWaves = document.getElementById('speakerWaves');
+
+    let animTimeline = null;
+    let isReversing = false;
+
+    function getFs() {
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      return window.innerWidth <= 720
+        ? Math.min(vw * 0.34, vh * 0.165)
+        : Math.min(vh * 0.196, vw * 0.132);
+    }
+
+    function buildAndPlayReveal() {
+      const isMobile = window.innerWidth <= 720;
+      const fs = getFs();
+      const finalPillWidth = isMobile ? Math.min(window.innerWidth - 40, 380) : fs * 3.62;
+      const finalPillHeight = isMobile ? (finalPillWidth / 1.85) : fs * 1.81;
+
+      // Reset
+      document.body.style.backgroundColor = '#ffffff';
+
+      // 1. Pill Animation
+      const pillKeyframes = isMobile ? [
+        { height: '1.5px', clipPath: 'inset(0 50%)', offset: 0 },
+        { height: '1.5px', clipPath: 'inset(0 0%)', offset: 0.14 },
+        { height: `${finalPillHeight * 0.1}px`, clipPath: 'inset(0 0%)', offset: 0.30 },
+        { height: `${finalPillHeight * 0.55}px`, clipPath: 'inset(0 0%)', offset: 0.58 },
+        { height: `${finalPillHeight}px`, clipPath: 'inset(0 0%)', offset: 1.0 }
+      ] : [
+        { width: `${fs * 0.012}px`, clipPath: 'inset(50% 0)', offset: 0 },
+        { width: `${fs * 0.012}px`, clipPath: 'inset(0% 0)', offset: 0.14 },
+        { width: `${fs * 0.16}px`, clipPath: 'inset(0% 0)', offset: 0.30 },
+        { width: `${fs * 1.81}px`, clipPath: 'inset(0% 0)', offset: 0.58 },
+        { width: `${finalPillWidth}px`, clipPath: 'inset(0% 0)', offset: 1.0 }
+      ];
+
+      const pillAnim = pill.animate(pillKeyframes, {
+        duration: 2100,
+        fill: 'forwards',
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+      });
+
+      // 2. Hairline Cover (grey line overlay)
+      const hairlineAnim = hairlineCover.animate([
+        { opacity: 1, offset: 0 },
+        { opacity: 1, offset: 0.14 },
+        { opacity: 0, offset: 0.30 },
+        { opacity: 0, offset: 1.0 }
+      ], {
+        duration: 2100,
+        fill: 'forwards',
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+      });
+
+      // 3. Word Gap Animation
+      const gapKeyframes = isMobile ? [
+        { gap: `${fs * 0.03}px`, offset: 0 },
+        { gap: `${fs * 0.03}px`, offset: 0.14 },
+        { gap: `${fs * 0.1}px`, offset: 1.0 }
+      ] : [
+        { gap: `${fs * 0.026}px`, offset: 0 },
+        { gap: `${fs * 0.026}px`, offset: 0.14 },
+        { gap: `${fs * 0.05}px`, offset: 0.58 },
+        { gap: `${fs * 0.085}px`, offset: 1.0 }
+      ];
+
+      const gapAnim = heroRow.animate(gapKeyframes, {
+        duration: 2100,
+        fill: 'forwards',
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+      });
+
+      // 4. Background Paper and Lines Fade
+      const bgAnim = bgPaper.animate([
+        { opacity: 0, offset: 0 },
+        { opacity: 0, offset: 0.45 },
+        { opacity: 0.75, offset: 0.78 },
+        { opacity: 0.75, offset: 1.0 }
+      ], {
+        duration: 2100,
+        fill: 'forwards',
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+      });
+
+      // Body background color switch
+      setTimeout(() => {
+        document.body.style.backgroundColor = '#f2f2f1';
+      }, 950);
+
+      // 5. Nav Drop
+      const navAnim = mainNav.animate([
+        { transform: 'translateY(-140%)', opacity: 0, offset: 0 },
+        { transform: 'translateY(-140%)', opacity: 0, offset: 0.50 },
+        { transform: 'translateY(0)', opacity: 1, offset: 0.86 },
+        { transform: 'translateY(0)', opacity: 1, offset: 1.0 }
+      ], {
+        duration: 2100,
+        fill: 'forwards',
+        easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+      });
+
+      // 6. Footer Rise
+      const footerAnim = mainFooter.animate([
+        { transform: 'translateY(160%)', opacity: 0, offset: 0 },
+        { transform: 'translateY(160%)', opacity: 0, offset: 0.52 },
+        { transform: 'translateY(0)', opacity: 1, offset: 0.90 },
+        { transform: 'translateY(0)', opacity: 1, offset: 1.0 }
+      ], {
+        duration: 2100,
+        fill: 'forwards',
+        easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+      });
+
+      // 7. Footer Rule Draw
+      const ruleAnim = footerRule.animate([
+        { transform: 'scaleX(0)', offset: 0 },
+        { transform: 'scaleX(0)', offset: 0.40 },
+        { transform: 'scaleX(1)', offset: 0.95 },
+        { transform: 'scaleX(1)', offset: 1.0 }
+      ], {
+        duration: 2100,
+        fill: 'forwards',
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+      });
+
+      // 8. Pill Icons Fade
+      const iconsAnim = pillIcons.animate([
+        { opacity: 0, offset: 0 },
+        { opacity: 0, offset: 0.80 },
+        { opacity: 1, offset: 1.0 }
+      ], {
+        duration: 2100,
+        fill: 'forwards',
+        easing: 'ease-out'
+      });
+
+      return [pillAnim, hairlineAnim, gapAnim, bgAnim, navAnim, footerAnim, ruleAnim, iconsAnim];
+    }
+
+    // Initialize on fonts ready
+    document.fonts.ready.then(() => {
+      animTimeline = buildAndPlayReveal();
+    });
+
+    // Replay interaction: "Let's Get Wild" button
+    btnWild.addEventListener('click', () => {
+      if (!animTimeline || isReversing) return;
+      isReversing = true;
+      document.body.style.backgroundColor = '#ffffff';
+
+      // Play in reverse
+      animTimeline.forEach(anim => anim.reverse());
+
+      setTimeout(() => {
+        // Reopen
+        animTimeline.forEach(anim => anim.reverse());
+        setTimeout(() => {
+          document.body.style.backgroundColor = '#f2f2f1';
+          isReversing = false;
+        }, 1100);
+      }, 2150);
+    });
+
+    // Speaker toggle
+    speakerIcon.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (speakerWaves.style.display === 'none') {
+        speakerWaves.style.display = 'block';
+      } else {
+        speakerWaves.style.display = 'none';
+      }
+    });
+
+    // Resize handler
+    window.addEventListener('resize', () => {
+      if (animTimeline) {
+        animTimeline.forEach(anim => anim.finish());
+      }
+    });
+
+    // Recording mode (?rec=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('rec') === '1') {
+      window.__recVideo = (t) => {
+        return (t % 4.25) + (1 / 120);
+      };
+      setTimeout(() => {
+        btnWild.click();
+      }, 4900);
+    }
+  </script>
+</body>
+</html>
