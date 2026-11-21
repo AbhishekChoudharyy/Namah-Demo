@@ -13,9 +13,18 @@ const SECTIONS = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isDarkBg, setIsDarkBg] = useState(true);
+  const [isCarouselActive, setIsCarouselActive] = useState(false);
+  const [isFooterActive, setIsFooterActive] = useState(false);
 
   useEffect(() => {
+    const handleCarouselEvent = (e: Event) => {
+      const customEvent = e as CustomEvent<{ active: boolean }>;
+      setIsCarouselActive(Boolean(customEvent.detail?.active));
+    };
+
+    window.addEventListener("namah-carousel-active", handleCarouselEvent);
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setIsOpen(false);
@@ -23,8 +32,30 @@ export default function Navbar() {
     };
 
     const handleScroll = () => {
-      // Toggle logo contrast when scrolled past the dark night valley hero
-      setIsScrolled(window.scrollY > (window.innerHeight * 0.85));
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+
+      // Check if over intro photo (/hero.jpg)
+      const introBlock = document.querySelector(".block--intro");
+      let isOverIntroImage = false;
+      if (introBlock) {
+        const r = introBlock.getBoundingClientRect();
+        isOverIntroImage = r.top <= 60 && r.bottom >= 60;
+      }
+
+      // Hero & intro photo are dark background; others are warm light cream
+      const isDark = scrollY <= vh * 0.85 || isOverIntroImage;
+      setIsDarkBg(isDark);
+
+      // Check footer visibility (only active when scrolled deep into page)
+      const footer = document.querySelector("footer") || document.getElementById("footer");
+      if (footer) {
+        const rect = footer.getBoundingClientRect();
+        const inFooter = scrollY > 1500 && rect.top <= vh && rect.bottom >= 0;
+        setIsFooterActive(inFooter);
+      } else {
+        setIsFooterActive(false);
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -32,10 +63,13 @@ export default function Navbar() {
     handleScroll();
 
     return () => {
+      window.removeEventListener("namah-carousel-active", handleCarouselEvent);
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  const hideLogo = isCarouselActive || isFooterActive;
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -73,15 +107,19 @@ export default function Navbar() {
     <>
       {/* Main Sticky Fixed Bar (NO backdrop filter, tactile floating capsules) */}
       <nav className="fixed top-0 left-0 right-0 z-50 pointer-events-none p-4 sm:p-7 flex items-center justify-between select-none">
-        {/* Left: Official Namah Logo (Pure transparent, no black capsule) */}
+        {/* Left: Official Namah Logo (Pure transparent, hides smoothly in Section 6 & Footer) */}
         <a
           href="#"
           onClick={handleLogoClick}
-          className="pointer-events-auto flex items-center p-0 bg-transparent border-0 shadow-none cursor-pointer transition-transform duration-200 hover:scale-105"
+          className={`pointer-events-auto flex items-center p-0 bg-transparent border-0 shadow-none cursor-pointer transition-all duration-500 ease-in-out hover:scale-105 ${
+            hideLogo
+              ? "opacity-0 pointer-events-none -translate-y-2"
+              : "opacity-100 pointer-events-auto translate-y-0"
+          }`}
           title="Namah · Bespoke Divine Experience"
         >
           <img
-            src={isScrolled ? "/img/logo/namah-dark.png" : "/img/logo/namah-light.png"}
+            src={isDarkBg ? "/img/logo/namah-light.png" : "/img/logo/namah-dark.png"}
             alt="Namah · Bespoke Divine Experience"
             className="h-6 sm:h-8 w-auto object-contain transition-all duration-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]"
           />
