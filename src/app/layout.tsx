@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://myr.asot.in/namah"),
+  metadataBase: new URL("https://namah-demo.vercel.app"),
   title: "Namah · Bespoke Pilgrimage Experiences",
   description:
     "When the divine calls, make the journey extraordinary. Thoughtfully curated bespoke pilgrimages, sacred temple darshans, and privileged family care across India.",
@@ -26,25 +26,27 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Namah · Bespoke Pilgrimage Experiences",
-    description: "Thoughtfully curated bespoke pilgrimages and sacred temple darshans across India.",
-    url: "https://myr.asot.in/namah/",
+    description: "When the divine calls, make the journey extraordinary. Thoughtfully curated bespoke pilgrimages, sacred temple darshans, and privileged family care across India.",
+    url: "https://namah-demo.vercel.app/",
     siteName: "Namah",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://namah-demo.vercel.app/og-image.png?v=2",
+        secureUrl: "https://namah-demo.vercel.app/og-image.png?v=2",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "Namah · Bespoke Divine Experience",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Namah · Bespoke Pilgrimage Experiences",
-    description: "Thoughtfully curated bespoke pilgrimages and sacred temple darshans across India.",
-    images: ["/og-image.png"],
+    description: "When the divine calls, make the journey extraordinary. Thoughtfully curated bespoke pilgrimages, sacred temple darshans, and privileged family care across India.",
+    images: ["https://namah-demo.vercel.app/og-image.png?v=2"],
   },
 };
 
@@ -54,6 +56,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Direct WhatsApp & Social Crawler Meta Tags */}
+        <meta property="og:image" content="https://namah-demo.vercel.app/og-image.png?v=2" />
+        <meta property="og:image:secure_url" content="https://namah-demo.vercel.app/og-image.png?v=2" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Namah · Bespoke Divine Experience" />
+        <link rel="image_src" href="https://namah-demo.vercel.app/og-image.png?v=2" />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
