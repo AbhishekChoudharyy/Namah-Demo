@@ -166,7 +166,7 @@ export default function CarouselSection() {
       lastWindowScrollY = currentScrollY;
 
       if (isMobile) {
-        targetProgress += deltaScroll * 0.0006;
+        targetProgress += deltaScroll * 0.0022;
         targetProgress = THREE.MathUtils.clamp(targetProgress, 0, count - 1);
       } else {
         velocity += deltaScroll * 0.0004;

@@ -183,7 +183,7 @@ export default function Journey() {
           "<"
         )
         // Fixed Viewport Hold for Section 6 (3D Carousel): stays locked and interactive until end of scroll
-        .to({}, { duration: typeof window !== "undefined" && window.innerWidth <= 768 ? 0.9 : 1.5 });
+        .to({}, { duration: typeof window !== "undefined" && window.innerWidth <= 768 ? 1.6 : 1.5 });
     }, section);
 
     return () => {
